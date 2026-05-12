@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIOL 116 — Exam 2 Test Bank</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+:root {
+  --bg:#f5f3ee;--white:#fff;--border:#e0dbd0;--border2:#ccc8be;
+  --text:#1a1a1a;--muted:#888880;--accent:#d4380d;--accent-bg:#fff4f0;
+  --green:#237804;--green-bg:#f0fff4;--red:#c41d2e;--red-bg:#fff1f0;
+  --tp-pred:#ff6b2b;--tp-pred-bg:#fff3ee;
+  --tp-para:#c41d7f;--tp-para-bg:#fff0f8;
+  --tp-comp:#389e0d;--tp-comp-bg:#f0fff0;
+  --tp-mutu:#d48806;--tp-mutu-bg:#fffbe6;
+  --tp-comm:#0958d9;--tp-comm-bg:#e6f4ff;
+  --tp-stru:#7c3aed;--tp-stru-bg:#f5f0ff;
+  --tp-succ:#0891b2;--tp-succ-bg:#ecfeff;
+  --src-quiz:#f59e0b;--src-quiz-bg:#fffbeb;
+  --src-notes:#6366f1;--src-notes-bg:#eef2ff;
+  --src-slide:#10b981;--src-slide-bg:#ecfdf5;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;font-size:15px;}
+
+/* HOME */
+#home{max-width:980px;margin:0 auto;padding:52px 28px 80px;}
+.course-label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+h1{font-family:'DM Serif Display',serif;font-size:clamp(40px,6vw,66px);font-weight:400;line-height:1.05;}
+h1 em{font-style:italic;color:var(--accent);}
+.hero-sub{font-size:14px;color:var(--muted);line-height:1.65;max-width:580px;margin:14px 0 40px;}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border2);margin-bottom:44px;background:var(--border2);gap:1px;}
+.stat{background:var(--white);padding:20px 16px;}
+.stat-n{font-family:'DM Serif Display',serif;font-size:38px;color:var(--text);line-height:1;}
+.stat-l{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:4px;}
+
+.sec-head{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.sec-sub{font-size:13px;color:var(--muted);margin-bottom:12px;}
+
+/* source legend */
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px;}
+.leg{font-family:'DM Mono',monospace;font-size:11px;padding:4px 10px;border-radius:3px;font-weight:500;}
+.leg-quiz{background:var(--src-quiz-bg);color:var(--src-quiz);border:1px solid var(--src-quiz);}
+.leg-notes{background:var(--src-notes-bg);color:var(--src-notes);border:1px solid var(--src-notes);}
+.leg-slide{background:var(--src-slide-bg);color:var(--src-slide);border:1px solid var(--src-slide);}
+
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:40px;}
+.qbtn{background:var(--white);border:1.5px solid var(--border);padding:16px 14px;cursor:pointer;text-align:left;transition:border-color .15s,box-shadow .15s;font-family:'DM Sans',sans-serif;}
+.qbtn:hover{border-color:var(--accent);box-shadow:0 2px 8px rgba(212,56,13,.1);}
+.qbtn strong{display:block;font-size:14px;font-weight:600;margin-bottom:2px;}
+.qbtn span{font-size:11px;color:var(--muted);}
+
+.tag-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px;}
+.ftag{font-size:13px;font-weight:500;padding:5px 13px;border:1.5px solid var(--border2);background:var(--white);cursor:pointer;border-radius:4px;transition:all .12s;user-select:none;color:var(--text);}
+.ftag:hover{border-color:var(--accent);}
+.ftag.on{font-weight:600;}
+.ftag[data-t="Predation"].on{color:var(--tp-pred);background:var(--tp-pred-bg);border-color:var(--tp-pred);}
+.ftag[data-t="Parasitism"].on{color:var(--tp-para);background:var(--tp-para-bg);border-color:var(--tp-para);}
+.ftag[data-t="Competition"].on{color:var(--tp-comp);background:var(--tp-comp-bg);border-color:var(--tp-comp);}
+.ftag[data-t="Mutualism"].on{color:var(--tp-mutu);background:var(--tp-mutu-bg);border-color:var(--tp-mutu);}
+.ftag[data-t="Communities"].on{color:var(--tp-comm);background:var(--tp-comm-bg);border-color:var(--tp-comm);}
+.ftag[data-t="Structure"].on{color:var(--tp-stru);background:var(--tp-stru-bg);border-color:var(--tp-stru);}
+.ftag[data-t="Succession"].on{color:var(--tp-succ);background:var(--tp-succ-bg);border-color:var(--tp-succ);}
+.ftag[data-qtype].on{color:var(--accent);background:var(--accent-bg);border-color:var(--accent);}
+.ftag[data-src="Quiz3"].on{color:var(--src-quiz);background:var(--src-quiz-bg);border-color:var(--src-quiz);}
+.ftag[data-src="Notes"].on{color:var(--src-notes);background:var(--src-notes-bg);border-color:var(--src-notes);}
+.ftag[data-src="Slides"].on{color:var(--src-slide);background:var(--src-slide-bg);border-color:var(--src-slide);}
+
+.count-row{display:flex;align-items:center;gap:12px;margin:16px 0 22px;}
+.count-row label{font-size:13px;color:var(--muted);}
+.count-input{border:1.5px solid var(--border2);background:var(--white);color:var(--text);font-family:'DM Mono',monospace;font-size:15px;padding:6px 12px;width:72px;border-radius:4px;}
+.start-btn{background:var(--accent);color:#fff;border:none;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;padding:12px 34px;cursor:pointer;border-radius:4px;transition:background .15s,transform .12s;}
+.start-btn:hover{background:#b83208;transform:translateY(-1px);}
+
+/* QUIZ */
+#quiz{display:none;max-width:780px;margin:0 auto;padding:36px 24px 60px;}
+.quiz-top{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;}
+.q-num{font-family:'DM Mono',monospace;font-size:12px;background:var(--white);border:1px solid var(--border2);padding:3px 9px;border-radius:3px;color:var(--muted);}
+.topic-pill{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;}
+.type-pill{font-family:'DM Mono',monospace;font-size:10px;padding:3px 9px;border:1px solid var(--border2);color:var(--muted);background:var(--white);border-radius:3px;}
+.src-pill{font-family:'DM Mono',monospace;font-size:10px;padding:3px 9px;border-radius:3px;font-weight:600;margin-left:auto;}
+.src-quiz-pill{background:var(--src-quiz-bg);color:var(--src-quiz);border:1px solid var(--src-quiz);}
+.src-notes-pill{background:var(--src-notes-bg);color:var(--src-notes);border:1px solid var(--src-notes);}
+.src-slide-pill{background:var(--src-slide-bg);color:var(--src-slide);border:1px solid var(--src-slide);}
+
+.prog-track{height:4px;background:var(--border);border-radius:2px;margin-bottom:28px;overflow:hidden;}
+.prog-fill{height:100%;background:var(--accent);border-radius:2px;transition:width .3s ease;}
+.q-text{font-family:'DM Serif Display',serif;font-size:21px;font-weight:400;line-height:1.45;color:var(--text);margin-bottom:24px;}
+
+.opts{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.opt{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;border:1.5px solid var(--border);background:var(--white);cursor:pointer;border-radius:6px;transition:border-color .12s,background .12s;font-size:15px;line-height:1.45;}
+.opt:hover:not(.done){border-color:var(--accent);background:var(--accent-bg);}
+.opt.ok{border-color:var(--green);background:var(--green-bg);color:var(--green);}
+.opt.bad{border-color:var(--red);background:var(--red-bg);color:var(--red);}
+.opt.show-ok{border-color:var(--green);background:var(--green-bg);color:var(--green);}
+.opt.done{cursor:default;}
+.opt-ltr{font-family:'DM Mono',monospace;font-size:12px;font-weight:500;min-width:18px;padding-top:2px;color:var(--muted);}
+.opt.ok .opt-ltr,.opt.show-ok .opt-ltr{color:var(--green);}
+.opt.bad .opt-ltr{color:var(--red);}
+
+.expl{margin-top:18px;padding:16px 18px;border-left:3px solid var(--accent);background:var(--white);border-radius:0 6px 6px 0;font-size:14px;line-height:1.65;color:#444;display:none;}
+.expl-head{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:4px;}
+.expl-src{font-family:'DM Mono',monospace;font-size:10px;margin-top:8px;padding-top:8px;border-top:1px solid var(--border);color:var(--muted);}
+
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:28px;padding-top:18px;border-top:1px solid var(--border);}
+.nav-ghost{background:transparent;border:1.5px solid var(--border2);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;padding:9px 20px;cursor:pointer;border-radius:4px;transition:border-color .12s;}
+.nav-ghost:hover{border-color:var(--text);color:var(--text);}
+.nav-solid{background:var(--accent);color:#fff;border:none;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;padding:9px 26px;cursor:pointer;border-radius:4px;transition:background .12s;}
+.nav-solid:hover{background:#b83208;}
+.nav-solid:disabled{background:var(--border2);cursor:default;}
+.ans-count{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);}
+
+/* RESULTS */
+#results{display:none;max-width:700px;margin:0 auto;padding:56px 24px 80px;}
+.res-score{font-family:'DM Serif Display',serif;font-size:88px;font-weight:400;color:var(--accent);line-height:1;}
+.res-label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:5px;margin-bottom:36px;}
+.res-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;border:1px solid var(--border2);background:var(--border2);gap:1px;margin-bottom:28px;}
+.res-box{background:var(--white);padding:16px 14px;}
+.res-n{font-family:'DM Serif Display',serif;font-size:32px;line-height:1;}
+.res-n.g{color:var(--green);}
+.res-n.r{color:var(--red);}
+.res-l{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:3px;}
+.res-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:40px;}
+.miss-head{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+.miss-item{background:var(--white);border:1px solid var(--border);border-radius:6px;padding:13px 15px;margin-bottom:7px;}
+.miss-topic{font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.miss-q{font-size:13px;color:var(--text);margin-bottom:5px;line-height:1.4;}
+.miss-ans{font-size:12px;color:var(--green);font-weight:500;}
+.miss-why{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5;}
+.miss-src{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-top:4px;}
+
+/* topic pill colors */
+.tp-Predation{background:var(--tp-pred-bg);color:var(--tp-pred);}
+.tp-Parasitism{background:var(--tp-para-bg);color:var(--tp-para);}
+.tp-Competition{background:var(--tp-comp-bg);color:var(--tp-comp);}
+.tp-Mutualism{background:var(--tp-mutu-bg);color:var(--tp-mutu);}
+.tp-Communities{background:var(--tp-comm-bg);color:var(--tp-comm);}
+.tp-Structure{background:var(--tp-stru-bg);color:var(--tp-stru);}
+.tp-Succession{background:var(--tp-succ-bg);color:var(--tp-succ);}
+
+@media(max-width:600px){.stats,.quick-grid,.res-grid{grid-template-columns:1fr 1fr;}h1{font-size:36px;}.q-text{font-size:18px;}}
+</style>
+</head>
+<body>
+
+<div id="home">
+  <div class="course-label">BIOL 116 · Dr. Cabrera-Guzmán · Spring 2026 · Midterm 2</div>
+  <h1>Take a mock <em>exam.</em><br>See what you missed.</h1>
+  <p class="hero-sub">195 questions drawn from lecture slides (L11–17), handwritten lecture notes, Quiz 3 (verbatim), cold-recall drills, and graph interpretation questions. Every question labeled by source. No math.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-n">195</div><div class="stat-l">Questions</div></div>
+    <div class="stat"><div class="stat-n">7</div><div class="stat-l">Lectures</div></div>
+    <div class="stat"><div class="stat-n">7</div><div class="stat-l">Quiz 3 Qs</div></div>
+    <div class="stat"><div class="stat-n">0</div><div class="stat-l">Math</div></div>
+  </div>
+
+  <div class="sec-head" style="margin-bottom:8px;">Source Legend</div>
+  <div class="legend">
+    <span class="leg leg-quiz">📋 Quiz 3 — Verbatim</span>
+    <span class="leg leg-notes">✏️ Lecture Notes — Handwritten</span>
+    <span class="leg leg-slide">📊 Lecture Slides</span>
+  </div>
+
+  <div class="sec-head">Quick Start</div>
+  <p class="sec-sub">Click a preset to begin instantly.</p>
+  <div class="quick-grid">
+    <button class="qbtn" onclick="startN(15)"><strong>Quick — 15 q</strong><span>Daily warmup</span></button>
+    <button class="qbtn" onclick="startN(30)"><strong>Standard — 30 q</strong><span>Realistic exam length</span></button>
+    <button class="qbtn" onclick="startN(60)"><strong>Long — 60 q</strong><span>Deep practice</span></button>
+    <button class="qbtn" onclick="startQuiz3Only()"><strong>Quiz 3 Only</strong><span>7 verbatim questions</span></button>
+    <button class="qbtn" onclick="startColdRecall()"><strong>Cold Recall</strong><span>Short-prompt drill</span></button>
+    <button class="qbtn" onclick="startGraphOnly()"><strong>Graphs Only</strong><span>Figure interpretation</span></button>
+  </div>
+
+  <div class="sec-head">Custom Exam</div>
+  <p class="sec-sub">Filter by lecture topic.</p>
+  <div class="tag-row" id="tTags">
+    <span class="ftag on" data-t="Predation">🦁 L11 Predation</span>
+    <span class="ftag on" data-t="Parasitism">🦠 L12 Parasitism</span>
+    <span class="ftag on" data-t="Competition">⚔️ L13 Competition</span>
+    <span class="ftag on" data-t="Mutualism">🌸 L14 Mutualism</span>
+    <span class="ftag on" data-t="Communities">🌿 L15 Communities</span>
+    <span class="ftag on" data-t="Structure">📊 L16 Structure</span>
+    <span class="ftag on" data-t="Succession">🌱 L17 Succession</span>
+  </div>
+  <p class="sec-sub" style="margin-top:12px;">Filter by source.</p>
+  <div class="tag-row" id="srcTags">
+    <span class="ftag on" data-src="Quiz3">📋 Quiz 3</span>
+    <span class="ftag on" data-src="Notes">✏️ Lecture Notes</span>
+    <span class="ftag on" data-src="Slides">📊 Slides</span>
+  </div>
+  <p class="sec-sub" style="margin-top:12px;">Filter by question type.</p>
+  <div class="tag-row" id="qTags">
+    <span class="ftag on" data-qtype="Definition">Definition</span>
+    <span class="ftag on" data-qtype="Comparison">Comparison</span>
+    <span class="ftag on" data-qtype="Example">Example</span>
+    <span class="ftag on" data-qtype="TrueFalse">True / False</span>
+    <span class="ftag on" data-qtype="Graph">Graph</span>
+    <span class="ftag on" data-qtype="Scenario">Scenario</span>
+  </div>
+  <div class="count-row">
+    <label>Number of questions:</label>
+    <input class="count-input" type="number" id="customN" value="30" min="5" max="195">
+  </div>
+  <button class="start-btn" onclick="startCustom()">Start Exam →</button>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz">
+  <div class="quiz-top">
+    <span class="q-num" id="qNum">Q 1 / 30</span>
+    <span class="topic-pill" id="tPill"></span>
+    <span class="type-pill" id="typePill"></span>
+    <span class="src-pill" id="srcPill"></span>
+  </div>
+  <div class="prog-track"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+  <p class="q-text" id="qText"></p>
+  <ul class="opts" id="optsList"></ul>
+  <div class="expl" id="expl">
+    <div class="expl-head">Why</div>
+    <span id="explTxt"></span>
+    <div class="expl-src" id="explSrc"></div>
+  </div>
+  <div class="quiz-nav">
+    <button class="nav-ghost" onclick="goHome()">Quit</button>
+    <span class="ans-count" id="ansCnt"></span>
+    <button class="nav-solid" id="nextBtn" onclick="next()" disabled>Next →</button>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="results">
+  <div class="res-score" id="resPct">—%</div>
+  <div class="res-label" id="resLbl">Score</div>
+  <div class="res-grid">
+    <div class="res-box"><div class="res-n g" id="resOk">0</div><div class="res-l">Correct</div></div>
+    <div class="res-box"><div class="res-n r" id="resWrong">0</div><div class="res-l">Wrong</div></div>
+    <div class="res-box"><div class="res-n" id="resTot">0</div><div class="res-l">Total</div></div>
+    <div class="res-box"><div class="res-n" id="resWeak" style="font-size:16px;padding-top:6px;">—</div><div class="res-l">Weakest Topic</div></div>
+  </div>
+  <div class="res-actions">
+    <button class="start-btn" onclick="retryMissed()">Retry Missed →</button>
+    <button class="nav-ghost" onclick="goHome()" style="margin-top:0">← New Exam</button>
+  </div>
+  <div class="miss-head">Missed Questions</div>
+  <div id="missList"></div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// QUESTION BANK — 140 questions
+// src: "Quiz3" | "Notes" | "Slides"
+// ═══════════════════════════════════════════
+const Q=[
+
+// ══════════════ QUIZ 3 — VERBATIM (7) ══════════════
+{t:"Mutualism",type:"Definition",src:"Quiz3",
+q:"Mycorrhizas (or mycorrhizae) include ___.",
+o:["A plant and nitrogen-fixing bacteria","An animal in the phylum Cnidaria and photosynthetic algae","Fungal hyphae and a plant","A tree and a parasitic plant","Algae and fish"],
+a:2,w:"Mycorrhizas = fungal hyphae + plant roots. Fungi help the plant obtain water, N and P; the plant provides fungi with sugars from photosynthesis.",
+src_label:"Quiz 3, Q1 — Verbatim"},
+
+{t:"Competition",type:"Scenario",src:"Quiz3",
+q:"A researcher is studying the abundance of an invasive species of grass that competes for resources with a native species of fern. The abundance of grass increases after fires and this grass serves as refuge for a species of slug that likes to eat ferns, causing their decline. This complex interaction can be qualified as...",
+o:["Intraspecific competition","Allelopathy","Apparent competition","Mutualism"],
+a:2,w:"Apparent competition: grass and fern have a negative effect on each other through a shared 'enemy' (the slug). The grass doesn't directly compete with the fern — the slug mediates the interaction.",
+src_label:"Quiz 3, Q2 — Verbatim"},
+
+{t:"Mutualism",type:"TrueFalse",src:"Quiz3",
+q:"Two monkeys of the same species are interacting by cleaning and grooming each other. Everyone is getting some ectoparasites as food. This is an example of mutualism.",
+o:["True","False"],
+a:0,w:"True — both monkeys benefit: each gets groomed (ectoparasites removed = health benefit) and each gets food (ectoparasites eaten). Both benefit = mutualism (+/+).",
+src_label:"Quiz 3, Q3 — Verbatim"},
+
+{t:"Mutualism",type:"Definition",src:"Quiz3",
+q:"Lichens involve ___.",
+o:["A species in the phylum Cnidaria and a species of Zooxanthellae","A species of Acacia tree and a species of ant","A species of legume and bacteria","A species of fungus and a species of alga"],
+a:3,w:"Lichen = fungus + alga mutualism. Fungus provides water, CO₂, nutrients; alga provides carbohydrates from photosynthesis. Classic mutualism example.",
+src_label:"Quiz 3, Q4 — Verbatim"},
+
+{t:"Mutualism",type:"TrueFalse",src:"Quiz3",
+q:"The seeds of an African tree Omphalocarpum procerum cannot germinate in the soil unless they pass through an elephant's digestive system. Since the fruits eaten by the elephant are rich in sugar this is a positive interaction for both species.",
+o:["True","False"],
+a:0,w:"True — this is seed dispersal mutualism. Tree benefits: seeds dispersed and can germinate after passing through elephant's gut. Elephant benefits: rich sugary fruit as food. Both benefit = mutualism.",
+src_label:"Quiz 3, Q5 — Verbatim"},
+
+{t:"Mutualism",type:"Example",src:"Quiz3",
+q:"The main interaction between ants and the Acacia trees they inhabit can be qualified as...",
+o:["Herbivory","Mutualism","Predation","Parasitism","Commensalism"],
+a:1,w:"Mutualism — ants (Pseudomyrmex) nest in hollow thorns, defend tree from herbivores, and kill surrounding plants. Ants receive shelter + nectar. Both benefit = mutualism (+/+).",
+src_label:"Quiz 3, Q6 — Verbatim"},
+
+{t:"Predation",type:"Definition",src:"Quiz3",
+q:"In predator-prey cycles...",
+o:["Predator population size lags behind prey abundance","Predators are always more abundant than prey","The abundance of prey in the interaction declines due to emigration","Fluctuations in population sizes are not related to each other"],
+a:0,w:"Predator population lags behind prey: when prey increase → more food → predators increase. When predators increase → prey decline → predators then decline. Predator peak always comes AFTER prey peak.",
+src_label:"Quiz 3, Q7 — Verbatim"},
+
+// ══════════════ L11 PREDATION & HERBIVORY — NOTES (8) ══════════════
+{t:"Predation",type:"Definition",src:"Notes",
+q:"Predators obtain energy and nutrients by killing and eating prey. For animals, this includes carnivores and omnivores. True or False?",
+o:["True","False"],
+a:0,w:"True — predators kill and eat prey. Carnivores eat only animals; omnivores eat both animals and plants. Both are types of predators.",
+src_label:"L11 Lecture Notes"},
+
+{t:"Predation",type:"Comparison",src:"Notes",
+q:"A generalist predator selects and eats a wide variety of food items. A specialist predator feeds upon a single species or a restricted range of closely related species. Which predator type is more vulnerable if its primary prey disappears?",
+o:["Generalist — because it eats too many things","Specialist — because it depends on one or few prey species","Both are equally vulnerable","Neither — predators always find alternative prey"],
+a:1,w:"Specialists are more vulnerable — they depend on one or few prey. If that prey disappears, specialists have no alternative. Generalists can switch to other food items.",
+src_label:"L11 Lecture Notes"},
+
+{t:"Predation",type:"Example",src:"Notes",
+q:"Spider densities on Caribbean islands WITHOUT lizards were much higher than on islands WITH lizards. This demonstrates that:",
+o:["Lizards and spiders have a mutualistic relationship","Predators (lizards) limit the abundance of their prey (spiders)","Spiders are keystone species on these islands","Lizards and spiders compete for the same food"],
+a:1,w:"Classic predator effect on prey abundance: lizards prey on spiders. Islands without lizards = no predation pressure = high spider density. Predators and herbivores can limit prey population size.",
+src_label:"L11 Lecture Notes"},
+
+{t:"Predation",type:"Example",src:"Notes",
+q:"In predator-prey cycles: decline of predators → increase of prey → more food for predators → increase of predators → decline of prey → lower survival of predator. The key pattern is:",
+o:["Prey always stays constant while predators fluctuate","Predator population size lags behind prey abundance","Both populations always peak at the same time","Only prey populations cycle; predators stay stable"],
+a:1,w:"The lag is the key: predator population responds to prey abundance with a delay. Snowshoe hare & Canada lynx cycle every 9-10 years, with lynx lagging ~2 years behind hare.",
+src_label:"L11 Lecture Notes"},
+
+{t:"Predation",type:"Definition",src:"Notes",
+q:"Batesian mimicry involves a PALATABLE species evolving warning coloration that resembles an UNPALATABLE species. Müllerian mimicry involves SEVERAL UNPALATABLE species evolving a similar pattern of warning coloration. Which statement is correct?",
+o:["In Batesian mimicry both species are toxic","In Müllerian mimicry, one species is palatable and the other is not","Batesian = palatable mimics unpalatable; Müllerian = multiple unpalatable species share warning coloration","Both types of mimicry involve only palatable species"],
+a:2,w:"Batesian: palatable free-rides on unpalatable's warning coloration. Müllerian: multiple unpalatable species mutually reinforce each other's warning signal. Classic example: Müllerian = poison dart frogs.",
+src_label:"L11 Lecture Notes"},
+
+{t:"Predation",type:"Example",src:"Notes",
+q:"Long-term fencing to prevent deer herbivory in a Canadian National Park resulted in much greater plant growth inside the fence. Removal of sea urchins from a rocky shore led to increased algae biomass. Both experiments demonstrate:",
+o:["Herbivores have no real effect on plant/algae populations","Herbivores can substantially regulate populations of the species they consume","Plants grow better with herbivores present","Sea urchins and deer are keystone predators"],
+a:1,w:"Both experiments show herbivores regulate plant/algae populations. Remove the herbivore → the consumed species increases dramatically. Herbivores can have substantial effects on producer populations.",
+src_label:"L11 Lecture Notes"},
+
+{t:"Predation",type:"Definition",src:"Notes",
+q:"Plant chemical defenses against herbivores include sticky resins, latex compounds, and alkaloids such as caffeine, nicotine, and morphine with a wide range of toxic effects. Plant structural defenses include:",
+o:["Warning coloration and aposematism","Sharp spines and surface 'hairs'","Alarm calls to warn neighboring plants","Camouflage matching the soil color"],
+a:1,w:"Structural defenses = physical barriers: thorns, spines, hairs. Chemical defenses = toxic compounds: alkaloids (caffeine, nicotine, morphine), latex, resins. Pressure from herbivores → evolution of both types.",
+src_label:"L11 Lecture Notes"},
+
+{t:"Predation",type:"Example",src:"Notes",
+q:"A parasitoid larva lives on or in the host (usually another insect) slowly consuming it and eventually killing it. Orders Hymenoptera and Diptera contain parasitoids. Are parasitoids predators or parasites?",
+o:["Strictly predators — they kill their host","Strictly parasites — they live in the host","Intermediate between predators and parasites — they consume the host slowly like a parasite but always kill it like a predator","Neither — they are a completely separate category"],
+a:2,w:"Parasitoids are intermediate: like parasites (live in/on host, consume slowly) but like predators (always kill the host eventually). Classified separately from both.",
+src_label:"L11 Lecture Notes (Lec 11 end / Lec 12 intro)"},
+
+// ══════════════ L12 PARASITISM — NOTES (8) ══════════════
+{t:"Parasitism",type:"Definition",src:"Notes",
+q:"A parasite lives in or on another organism (host), consuming host resources or tissues, and may use the host as the first link to infect another host. Many parasites are NONpathogenic (harmless). A pathogen is:",
+o:["Any parasite regardless of harm caused","A parasite that causes infectious disease (symptoms/harms the host)","A parasite that only infects plants","A parasite that always kills its host immediately"],
+a:1,w:"Pathogen = parasite that causes infectious disease (symptoms, harms the host). Many parasites are nonpathogenic. The distinction is whether the parasite causes disease symptoms.",
+src_label:"L12 Lecture Notes"},
+
+{t:"Parasitism",type:"Example",src:"Notes",
+q:"The myxoma virus was released by the Australian government to control invasive rabbits. Over time, rabbit mortality from myxoma DECREASED. This was because:",
+o:["The virus became more lethal over time","More resistant rabbit populations survived and reproduced; the virus also became less lethal — co-evolution between host and parasite","The rabbits developed vaccines against the virus","The virus disappeared from the population"],
+a:1,w:"Classic host-parasite coevolution: more resistant rabbits survived → resistance genes spread. Simultaneously, less lethal virus strains spread (killing host quickly = less transmission). Both species evolved in response to each other.",
+src_label:"L12 Lecture Notes"},
+
+{t:"Parasitism",type:"Example",src:"Notes",
+q:"Forest tent caterpillars have population densities that cycle every 10-11 years. Viruses increase in abundance shortly after caterpillar density increases. This is because:",
+o:["Viruses cause caterpillar population cycles independently","High caterpillar density = more transmission between individuals = more infected caterpillars = caterpillar population declines","Viruses and caterpillars compete for the same food","Low caterpillar density makes viruses more infectious"],
+a:1,w:"High host density → more contact → easier transmission → more infections → population crashes. Classic parasite-host population dynamics. High density = closer contact = disease spreads more easily.",
+src_label:"L12 Lecture Notes"},
+
+{t:"Parasitism",type:"TrueFalse",src:"Notes",
+q:"Prions are NOT parasites because they begin as beneficial brain proteins that fold into an incorrect shape and become pathogenic — they replicate by coming into contact with other proteins, not by consuming host tissues. True or False?",
+o:["True","False"],
+a:0,w:"True — prions are misfolded proteins, not organisms. Examples: bovine spongiform encephalopathy (mad cow disease), chronic wasting disease in deer/elk/moose. They are NOT parasites.",
+src_label:"L12 Lecture Notes"},
+
+{t:"Parasitism",type:"Definition",src:"Notes",
+q:"Ectoparasites include arthropods (ticks, mites, lice, fleas), leeches, lampreys, some nematodes on plants, fungi, and some plants. Endoparasites include viruses, bacteria, protozoans, fungi, helminths, some plants, and a few arthropods. The key difference is:",
+o:["Endoparasites are always more harmful than ectoparasites","Ectoparasites live on the OUTER surface; endoparasites live INSIDE the host (intracellular or intercellular)","Ectoparasites are always arthropods; endoparasites are always worms","Ectoparasites kill the host; endoparasites do not"],
+a:1,w:"Ecto = outside (surface). Endo = inside (intracellular = inside cells; intercellular = between cells). Examples: ticks (ecto), viruses (endo-intracellular), liver flukes (endo-intercellular).",
+src_label:"L12 Lecture Notes"},
+
+{t:"Parasitism",type:"Example",src:"Notes",
+q:"Leucochloridium paradoxum (a flatworm: Platyhelminthes: Trematoda) infects snails. The snails move up, their eyestalks become enlarged and banded, and they are easily noticed by birds. This parasite adaptation works by:",
+o:["Making the snail immune to bird predation","Increasing the probability of transmission to the next host by manipulating host behavior","Making the snail reproduce more to spread the parasite","Killing the snail so the parasite can infect the soil"],
+a:1,w:"Parasite manipulation of host behavior to increase transmission probability. Snail moves to exposed areas, eyestalks look like caterpillars → birds eat snails → parasite completes life cycle in bird (definitive host).",
+src_label:"L12 Lecture Notes"},
+
+{t:"Parasitism",type:"Example",src:"Notes",
+q:"The yellow dungfly is infected by the fungus Entomophthora sp. The fungus causes the fly to perch upside-down on an upper leaf of a plant. Spores are then released by wind and infect more flies. This is an example of:",
+o:["The fly developing immunity to the fungus","A parasite adaptation increasing transmission probability by manipulating host behavior to a perching position that maximizes spore dispersal","Commensalism between the fungus and the fly","Competitive exclusion between fly species"],
+a:1,w:"Another parasite behavior manipulation example. Fungus controls fly behavior (forces it to climb high) to maximize spore release and wind dispersal to other flies. Increasing probability of transmission.",
+src_label:"L12 Lecture Notes"},
+
+{t:"Parasitism",type:"Example",src:"Notes",
+q:"Factors that influence parasite-host dynamics include: mechanism of transmission, population density (higher = closer contact), host immune system, ability of parasite to jump species, existence of reservoir species, hygiene in humans, and monocultures in plants. Which factor explains why monoculture crop fields are especially vulnerable to disease outbreaks?",
+o:["Monocultures have too many predators of the parasite","High density of one host species makes transmission between hosts easy","Monocultures have more genetic diversity","Parasites cannot infect diverse plant communities"],
+a:1,w:"Monocultures = high density of one host species = easy transmission between plants. Also, all plants have similar/identical genetics = no resistant individuals to slow the spread.",
+src_label:"L12 Lecture Notes"},
+
+// ══════════════ L13 COMPETITION — NOTES (8) ══════════════
+{t:"Competition",type:"Definition",src:"Notes",
+q:"Competition is a negative interaction between individuals from the same OR different species occurring when they require the same limited resources. Resources include: O₂, H₂O, sunlight, food, soil nutrients, space, territory, nesting sites, shelter, etc. True or False: competition only occurs between different species.",
+o:["True","False"],
+a:1,w:"False — competition can be intraspecific (same species) OR interspecific (different species). Intraspecific competition causes negative density dependence.",
+src_label:"L13 Lecture Notes"},
+
+{t:"Competition",type:"Comparison",src:"Notes",
+q:"Without competitors, a species tends to use its FUNDAMENTAL niche. With high niche overlap and strong competition, species uses a REALIZED niche. Which is broader?",
+o:["Realized niche is always broader","Fundamental niche is broader — it includes all conditions where a species CAN survive without competitors","They are always equal in size","Realized niche is broader in benign environments"],
+a:1,w:"Fundamental > realized. Fundamental = all abiotic conditions where species can potentially survive. Realized = restricted actual range after competition (and predation, parasitism) limit where species actually lives.",
+src_label:"L13 Lecture Notes"},
+
+{t:"Competition",type:"Example",src:"Notes",
+q:"Competition decreased growth in a carnivorous plant. When neighbors were present (pitchers open), the carnivorous plant grew less. When neighbors were removed, growth increased significantly. This experiment shows:",
+o:["Carnivorous plants cannot compete with any neighbors","Interspecific competition reduces plant growth — removing competitors increases resources available to the focal plant","The carnivorous plant was facilitating its neighbors","Herbivory caused the growth reduction"],
+a:1,w:"Neighbor removal experiment: removing competitors → focal plant grows more. This directly demonstrates that competition was limiting the carnivorous plant's growth (reducing its resources).",
+src_label:"L13 Lecture Notes"},
+
+{t:"Competition",type:"Example",src:"Notes",
+q:"In the intertidal zone barnacle experiment: Poli's stellate barnacles are excluded by competition from lower zones (rock barnacles take over when stellates are removed). Rock barnacles are excluded from UPPER zones by ABIOTIC conditions (desiccation — they cannot tolerate drying out). This shows:",
+o:["Only competition determines barnacle distribution","Only abiotic conditions determine barnacle distribution","Both competition AND abiotic conditions shape species distributions — different factors dominate in different zones","Barnacles have no effect on each other"],
+a:2,w:"Upper zone: abiotic exclusion (rock barnacles can't tolerate desiccation). Lower zone: competitive exclusion (rock barnacles outcompete stellates). Both biotic and abiotic factors shape realized niches.",
+src_label:"L13 Lecture Notes"},
+
+{t:"Competition",type:"Definition",src:"Notes",
+q:"Exploitative competition: individuals consume and drive down the abundance of a resource to the point that other individuals cannot persist (INDIRECT competition). Interference competition: competitors do NOT immediately consume resources but defend them (DIRECT competition). Apparent competition: two species have a negative effect on each other through an 'enemy'. Which is an example of apparent competition?",
+o:["Two plant species competing for sunlight","Two ant species fighting over seed piles","A parasitic nematode infects pheasants at high rates but not partridges — partridges' presence indirectly harms pheasants through the shared parasite","Two bird species depleting the same insect population"],
+a:2,w:"Apparent competition example from notes: parasitic nematode infects pheasants but not partridges. Partridges act as reservoir — maintaining high parasite loads that spill over to harm pheasants. The 'enemy' mediates the negative interaction.",
+src_label:"L13 Lecture Notes"},
+
+{t:"Competition",type:"Example",src:"Notes",
+q:"In the competition coefficient example: an environment has a carrying capacity of 100 RABBITS (species 1). The food needed to support 100 rabbits would also support 200 SQUIRRELS (species 2). Therefore α = 0.5 (one squirrel is equivalent to 0.5 rabbits). What does β = 2 mean?",
+o:["One rabbit is equivalent to 2 rabbits in competitive effect","One rabbit is equivalent to 2 squirrels in competitive effect on the squirrel population","One squirrel is equivalent to 2 rabbits","The carrying capacity for squirrels is 2"],
+a:1,w:"β = competition coefficient for species 2 (squirrels). β = 2 means one rabbit has the same competitive effect as 2 squirrels on the squirrel population. Rabbits are stronger competitors per individual than squirrels.",
+src_label:"L13 Lecture Notes"},
+
+{t:"Competition",type:"Example",src:"Notes",
+q:"Long-legged ants vs. red harvester ants compete for seeds and insects. Long-legged ants PLUG the entrances of harvester ant nests from 5–6 AM. This is an example of what type of competition?",
+o:["Exploitative competition — consuming the shared resource","Apparent competition — through a shared predator","Interference competition (aggressive interaction) — directly blocking competitor access to resources","Allelopathy — using chemicals to harm competitors"],
+a:2,w:"Plugging competitor nests = direct interference competition. The ants are not consuming the resource; they are physically preventing the other species from accessing it. Classic aggressive interference interaction.",
+src_label:"L13 Lecture Notes"},
+
+{t:"Competition",type:"TrueFalse",src:"Notes",
+q:"The most competitive organisms are often the most susceptible to predation, representing a trade-off between competitive ability and predator resistance. True or False?",
+o:["True","False"],
+a:0,w:"True — from lecture: there are trade-offs between competitive ability and resistance to predators or herbivores. The most competitive organisms are often the most susceptible to predation.",
+src_label:"L13 Lecture Notes"},
+
+// ══════════════ L14 MUTUALISM — NOTES (8) ══════════════
+{t:"Mutualism",type:"Definition",src:"Notes",
+q:"The endosymbiotic theory explains the origin of mitochondria and chloroplasts. Evidence includes: size, membrane structure, contain own DNA and ribosomes (similar to prokaryotes), and chloroplast pigments similar to cyanobacteria. This theory proposes that mitochondria and chloroplasts were originally:",
+o:["Parts of the nucleus that migrated outward","Free-living bacteria that were engulfed by a host cell and became permanent endosymbionts","Viruses that integrated into the host genome","Products of random mutation in early eukaryotes"],
+a:1,w:"Endosymbiotic theory: ancestral free-living bacteria were engulfed and not destroyed — instead they became permanent mutualistic endosymbionts. This is essentially a very old mutualism that became obligate.",
+src_label:"L14 Lecture Notes"},
+
+{t:"Mutualism",type:"Example",src:"Notes",
+q:"In the coral mutualism: the cnidarian (coral) provides CO₂, phosphates, nitrates, and shelter (calcium carbonate). The photosynthetic algae (zooxanthellae) produce sugars and O₂. This is a mutualism because:",
+o:["Only the algae benefit from living in the coral","Only the coral benefits from having algae","Both the coral AND the algae benefit — each provides what the other needs","The coral parasitizes the algae by taking all their photosynthates"],
+a:2,w:"Mutualism (+/+): coral gets food from algae (sugars, O₂); algae get shelter and nutrients (CO₂, phosphates, nitrates) from coral. When algae are expelled (bleaching), the coral starves.",
+src_label:"L14 Lecture Notes"},
+
+{t:"Mutualism",type:"Example",src:"Notes",
+q:"Survival of acacia trees WITH ants vs WITHOUT ants: trees with ants have much higher survival over time, especially when herbivory pressure is high. The graph shows survival diverging over months. What does this demonstrate?",
+o:["Ants are parasites that happen to improve tree survival coincidentally","The mutualism provides a significant, measurable survival benefit to the acacia tree — ants provide real protection value","Abiotic factors alone determine acacia survival","Acacia trees with ants compete better for water"],
+a:1,w:"The acacia survival graph directly quantifies the mutualism benefit. Trees with ant defenders survive significantly better than trees without. The divergence increases over time as herbivory and competition accumulate.",
+src_label:"L14 Lecture Notes"},
+
+{t:"Mutualism",type:"Example",src:"Notes",
+q:"Seed dispersal mutualism: large plant seeds are typically dispersed by animal mutualists. Animals benefit from food (seeds or fruit). The plant benefits because:",
+o:["Seeds are destroyed by passing through the animal's gut","Many stored seeds are never eaten and germinate into trees far from the parent tree — reducing competition with parent","Animals digest the seeds making them germinate faster everywhere","Seeds need to stay near the parent tree to germinate successfully"],
+a:1,w:"Plant benefits: seeds dispersed far from parent tree = less competition between parent and offspring. Many stored seeds are never eaten and germinate at new locations. Animal benefits: food (seeds or fruit).",
+src_label:"L14 Lecture Notes"},
+
+{t:"Mutualism",type:"Comparison",src:"Notes",
+q:"When cleaner fish remove ectoparasites from 'client' larger fish, this is a mutualism. But when the cleaner fish consumes the client's mucus and scales INSTEAD of parasites, the interaction shifts toward a negative interaction. This illustrates:",
+o:["Mutualisms are always perfectly stable","Mutualisms can shift toward exploitative/negative interactions — the boundary between mutualism and other interactions is not always fixed","Cleaner fish are actually parasites","The client fish should avoid cleaner fish"],
+a:1,w:"From lecture: mutualisms can shift to aggressive behaviors (negative interactions) when one partner cheats (takes more than it gives). The graph shows percentage of mucus/scales in cleaner fish diet vs. number of ectoparasites per damselfish.",
+src_label:"L14 Lecture Notes"},
+
+{t:"Mutualism",type:"Definition",src:"Notes",
+q:"Commensalism: one species receives a benefit while the other experiences NEITHER a benefit NOR a cost. Example from notes: fish using kelp forests as habitat and for protection. The kelp is unaffected. True or False: commensalism is rare because most close interactions eventually affect both species.",
+o:["True","False"],
+a:0,w:"True — it is very hard to confirm true commensalism because close interactions usually affect both partners in some way. Many apparent commensal relationships may actually be weakly mutualistic or parasitic upon closer study.",
+src_label:"L14 Lecture Notes"},
+
+{t:"Mutualism",type:"Example",src:"Notes",
+q:"Coevolution in pollination: the morphology of the flower ↔ morphology of the bird's beak evolve together. Genetic changes in one species select for subsequent change in the genotype of the other species: color, shape, etc. This process is called:",
+o:["Competitive exclusion","Coevolution — reciprocal genetic change between two interacting species","Apparent competition","Resource partitioning"],
+a:1,w:"Coevolution: changes in one species select for changes in partner. Flower shape and reward structures (nectar) match pollinator morphology (beak shape, tongue length). Classic example of tight coevolutionary relationship.",
+src_label:"L14 Lecture Notes"},
+
+{t:"Mutualism",type:"TrueFalse",src:"Notes",
+q:"Plants and bacteria: legumes form nodules that provide Rhizobium bacteria with products of photosynthesis and a place to live. Bacteria convert atmospheric N₂ into ammonia NH₃ (fixation) that plants can later use. This is part of the nitrogen cycle. True or False?",
+o:["True","False"],
+a:0,w:"True — legume-Rhizobium mutualism: plant feeds bacteria (sugars from photosynthesis + shelter); bacteria fix atmospheric nitrogen into ammonia the plant can use. Part of the nitrogen cycle.",
+src_label:"L14 Lecture Notes"},
+
+// ══════════════ L15 COMMUNITIES — NOTES (7) ══════════════
+{t:"Communities",type:"Definition",src:"Notes",
+q:"A community is an association of interacting populations AND an assemblage of individuals of different species living together in a particular area. We study: composition of species (IDs), relative abundance of each species, interactions among species, etc. A POPULATION differs from a community in that a population:",
+o:["Includes all species in an area","Consists only of individuals of the SAME species in the same location","Is always larger than a community","Cannot be studied without studying the whole community"],
+a:1,w:"Population = individuals of ONE species in a location. Community = ALL populations of DIFFERENT species living together. Example: leopard frog population vs. the entire animal community of a pond.",
+src_label:"L15 Lecture Notes"},
+
+{t:"Communities",type:"Comparison",src:"Notes",
+q:"Frederic Clements viewed community as a SUPERORGANISM (various species connected like parts of a body). Henry Gleason viewed community as a CHANCE ASSOCIATION of species whose adaptations and requirements enable them to live together under the particular conditions of the place. Modern ecology leans toward:",
+o:["Clements — communities are tightly integrated superorganisms","Gleason — species occur where conditions are suitable for each individually; not all species are tightly interdependent","Neither view has any support","Both views are equally valid in all situations"],
+a:1,w:"Modern ecology is closer to Gleason's individualistic view. Species distributions are largely determined by their individual tolerances and requirements. However, some tight species interactions (like obligate mutualisms) do approach Clements' view.",
+src_label:"L15 Lecture Notes"},
+
+{t:"Communities",type:"Definition",src:"Notes",
+q:"An ecotone is a boundary created by sharp changes in environmental conditions over a relatively short distance, accompanied by a major change in the composition of species. Communities have distinct boundaries when:",
+o:["All species are evenly distributed across all habitats","There is an abrupt transition in the physical environment, OR when one species or life form dominates so strongly that the edge of its range determines limits of many other species","Species diversity is very high everywhere","Succession has just begun in an area"],
+a:1,w:"Two conditions for distinct boundaries: (1) abrupt physical environment change, (2) strongly dominant species whose range edge defines the community boundary. Example: pine forest boundary is defined by where pines can survive.",
+src_label:"L15 Lecture Notes"},
+
+{t:"Communities",type:"Example",src:"Notes",
+q:"Alpine tundra facilitation vs. competition experiment: at LOW elevation, plants WITHOUT neighbors had slightly better survival (competition dominates for water/nutrients). At HIGH elevation, plants WITH neighbors had MUCH higher survival (facilitation dominates — neighbors protect against wind and cold). Which graph pattern shows this?",
+o:["Both elevations show higher survival with neighbor removal","Low elevation: neighbor removal helps survival; High elevation: neighbor removal hurts survival — lines cross","Both elevations show identical patterns","High elevation shows competition; low elevation shows facilitation"],
+a:1,w:"The crossing lines pattern: at low elevation, removal (orange) > control (blue) = competition dominant. At high elevation, control > removal = facilitation dominant. The experiment shows that the sign of species interactions changes with environmental conditions.",
+src_label:"L15 Lecture Notes"},
+
+{t:"Communities",type:"Definition",src:"Notes",
+q:"A TAXONOMIC group is based on classification (e.g., fungi, mammals, Platyhelminthes, insects). An ECOLOGICAL GUILD is based on ecological role: groups of species that use the same resources and have similar ecological role (e.g., nutriotrophs, herbivores, predators, pollinators, parasites...). Ectoparasitic arthropods (tick, mite, flea, louse) on foxes are best described as:",
+o:["A taxonomic group — all arthropods","A guild — ectoparasitic arthropods sharing the same ecological role and host","Both a taxonomic group and a guild simultaneously — arthropods that are ectoparasites","Neither — they are individual species only"],
+a:2,w:"They are BOTH: taxonomic group (arthropods) AND ecological guild (ectoparasites of foxes). The question 'taxonomic group, guild, or both?' from lecture slides — answer is both.",
+src_label:"L15 Lecture Notes"},
+
+{t:"Communities",type:"TrueFalse",src:"Notes",
+q:"Interdependent communities: species depend on each other to exist. Independent communities: species do NOT depend on each other to exist. The alpine tundra experiment showed that at HIGH elevation, removing neighbor plants DECREASED survival, indicating the community at high elevation is more INTERDEPENDENT. True or False?",
+o:["True","False"],
+a:0,w:"True — high elevation: losing neighbors hurts survival (interdependent — species need each other to buffer harsh conditions). Low elevation: losing neighbors improves survival (more independent — competition, not facilitation, dominates).",
+src_label:"L15 Lecture Notes"},
+
+{t:"Communities",type:"Example",src:"Notes",
+q:"Community zonation is shown in the Santa Catalina mountains, Arizona: desert grassland at low elevation → desert oak woodland → pine-oak forest → pine forest → montane fir forest → subalpine forest at high elevation. This pattern exists because:",
+o:["Animals prevent plants from growing at certain elevations","Temperature, wind, humidity, and light all change with elevation — different abiotic conditions at each elevation support different plant communities","All plant species can grow at all elevations but compete differently","Soil nutrients are the only factor determining plant community at each elevation"],
+a:1,w:"Elevation gradient = abiotic gradient. Temperature drops, wind increases, humidity and light change with elevation. Different environmental conditions at each elevation select for different plant species and communities.",
+src_label:"L15 Lecture Notes"},
+
+// ══════════════ L16 COMMUNITY STRUCTURE — NOTES (8) ══════════════
+{t:"Structure",type:"Definition",src:"Notes",
+q:"Quantifying community structure requires: Species Richness = the # of species in the community. Relative Abundance = the proportion of individuals in a community represented by each species (# species / # individuals per species). A community with 4 species and abundances of 12, 1, 1, 1 has the same RICHNESS as a community with 4 species and abundances of 5, 5, 5, 5. Which has higher EVENNESS?",
+o:["The 12,1,1,1 community — it has one dominant species","The 5,5,5,5 community — all species are equally represented","Both have equal evenness since richness is the same","Evenness cannot be determined without calculating H'"],
+a:1,w:"Evenness = degree of similarity in relative abundance. 5,5,5,5 = perfect evenness (all equal). 12,1,1,1 = low evenness (one species dominates). Same richness, very different evenness.",
+src_label:"L16 Lecture Notes"},
+
+{t:"Structure",type:"Graph",src:"Notes",
+q:"Rank-abundance curves: a curve that plots the relative abundance of each species in a community in rank order from the most abundant species to the least abundant species. A STEEPER slope = LOWER evenness. A FLATTER slope = HIGHER evenness. The Eucalyptus plantation has LOW richness but HIGH evenness. The primary forest has HIGH richness but LOW evenness. Which has the STEEPER slope?",
+o:["Eucalyptus plantation — fewer species, steeper drop","Primary forest — many species but few dominate, steep drop from dominant to rare species","Both have identical slopes","Slope is not related to evenness"],
+a:1,w:"Primary forest: HIGH richness but LOW evenness = STEEP slope (big drop from most abundant to least abundant species). Eucalyptus plantation: few species, nearly equal in abundance = FLAT slope. Steeper slope = lower evenness.",
+src_label:"L16 Lecture Notes"},
+
+{t:"Structure",type:"Example",src:"Notes",
+q:"Community 1: 8 species, all with 10 individuals each. Community 2: 8 species — Species A has 70, others have 1-3 each. Both have the same species RICHNESS. Community 1 has HIGHER evenness. The Shannon-Wiener index H' would be HIGHER for:",
+o:["Community 2 — it has one very dominant species","Community 1 — all species are equally abundant, so H' is maximized","Both communities have identical H' since richness is the same","H' cannot distinguish between these communities"],
+a:1,w:"H' is higher when both richness AND evenness are high. Community 1: equal abundance = maximum evenness = higher H'. Community 2: one species at 70 dominates = low evenness = lower H'. Same richness, Community 1 wins on diversity.",
+src_label:"L16 Lecture Notes"},
+
+{t:"Structure",type:"Definition",src:"Notes",
+q:"A keystone species substantially affects community structure despite the fact that individuals of the species might not be particularly numerous. The analogy used in lecture is:",
+o:["A foundation species that all others depend on directly","A keystone in an arch — remove the keystone and the whole structure collapses","The most abundant species in the community","The apex predator at the top of the food web"],
+a:1,w:"Keystone arch analogy: the keystone is a relatively small stone at the top of the arch. Remove it → the whole arch collapses. Similarly, keystone species have disproportionately large effects relative to their abundance.",
+src_label:"L16 Lecture Notes (+ Keystone Transcript)"},
+
+{t:"Structure",type:"Example",src:"Notes",
+q:"Keystone species and species richness graph: with keystone predator (sea star) PRESENT, species richness stays high (~20 species). With keystone predator ABSENT, richness drops dramatically (~8 species) as mussels dominate. The sea star is a keystone species because:",
+o:["It is the most abundant species in the community","It prevents competitive exclusion by mussels, maintaining high species richness despite not being very abundant itself","It produces the most biomass in the community","It is the only predator in the intertidal zone"],
+a:1,w:"Sea star (Pisaster ochraceus) preys on mussels. Without sea stars, mussels (competitive dominant) take over all space → other species are excluded. With sea stars, mussel dominance is kept in check → diverse community maintained.",
+src_label:"L16 Lecture Notes (+ Keystone Transcript)"},
+
+{t:"Structure",type:"Example",src:"Notes",
+q:"Keystone species as ecosystem engineers: beavers build dams in streams and block the flow of water. This results in different species colonizing and persisting. Beavers are classified as ecosystem engineers because:",
+o:["They are the most abundant mammal in the area","They physically modify the habitat structure in ways that affect many other species — creating ponds from streams","They are keystone predators controlling fish populations","They are mutualists with the trees they cut down"],
+a:1,w:"Ecosystem engineers = organisms that physically modify habitat structure, creating conditions for other species. Beavers transform streams into ponds → completely different species can now live there. Another ecosystem engineer example: cows/deer making hoofprint holes that trap insects.",
+src_label:"L16 Lecture Notes"},
+
+{t:"Structure",type:"TrueFalse",src:"Notes",
+q:"Larger values of H' (Shannon-Wiener diversity index) indicate greater species diversity. H' can range from very low values to top values that occur when richness is very high AND all species have the same number of individuals. True or False?",
+o:["True","False"],
+a:0,w:"True — H' = -Σ pᵢ ln(pᵢ). H' is maximized when both richness is high AND all species are equally abundant (maximum evenness). H' = 0 if community has only 1 species. Larger H' = more diverse. NO MATH on exam — just know the concept.",
+src_label:"L16 Lecture Notes"},
+
+{t:"Structure",type:"Graph",src:"Notes",
+q:"Shannon-Wiener worked example: Community A has 6 species (59, 12, 11, 10, 5, 3 individuals) → H' = 1.239. Community B has 5 species (21, 20, 19, 14, 13 individuals each) → H' = 1.771. Community B has HIGHER H' even though it has FEWER species than Community A. Why?",
+o:["Community B has more species so H' must be higher","Community B has much higher EVENNESS — all species are nearly equal in abundance — which increases H' more than the extra species in Community A does","Community A has too many rare species which reduces H'","The calculation must be wrong — more species always means higher H'"],
+a:1,w:"Key insight: H' reflects BOTH richness AND evenness. Community B has fewer species (5 vs 6) but nearly equal abundances = very high evenness. Community A has one dominant species (59/100 = 59%) = low evenness. High evenness in B outweighs one extra species in A.",
+src_label:"L16 Lecture Notes"},
+
+// ══════════════ L17 SUCCESSION — NOTES (8) ══════════════
+{t:"Succession",type:"Definition",src:"Notes",
+q:"Succession is the process by which the species composition of a community changes over time. Disturbances include: fire, hurricanes, logging, mining, etc. Succession can operate on short AND long time scales. Which correctly matches the time scale?",
+o:["Succession of decomposers on a dead animal: hundreds of years","Succession of a forest: weeks or months","Succession of decomposers on a dead animal: weeks or months; Succession of a forest: hundreds of years","All succession takes the same amount of time"],
+a:2,w:"From lecture: succession of decomposers on a dead animal = weeks or months (bacteria → flies → maggots → beetles). Succession of a forest = hundreds of years. Time scale depends on the organisms and ecosystem involved.",
+src_label:"L17 Lecture Notes"},
+
+{t:"Succession",type:"Comparison",src:"Notes",
+q:"Primary succession: development of communities in habitats initially devoid of plants and organic soil (dunes, lava flows, bare rock). Secondary succession: development of communities in disturbed habitats that contain no plants but still contain organic soil (plowed fields, uprooted forests). Why is secondary succession FASTER?",
+o:["Secondary succession has more predators to control competing species","Secondary succession starts with existing soil nutrients and possibly seed banks — skipping the slow bare rock → soil formation stage","Primary succession has larger pioneer species","Secondary succession only occurs in warm climates"],
+a:1,w:"Secondary succession is faster because organic soil already exists. Primary succession must build soil from bare rock (very slow: bare rock → pioneer lichens/mosses → soil formation → plants). Secondary starts with nutrients already available.",
+src_label:"L17 Lecture Notes"},
+
+{t:"Succession",type:"Comparison",src:"Notes",
+q:"Pioneer plant species traits vs. late successional species traits. Pioneer plants have: great dispersal ability (small seeds), seeds remain dormant, HIGH shoot:root ratio (example 10:2), rapid growth rate, maximum size is small, can tolerate full sun exposure. Late successional species have the OPPOSITE traits. Which is shade tolerant?",
+o:["Pioneer species — they need shade to survive harsh early conditions","Late successional species — they can grow under the canopy of established trees","Both are equally shade tolerant","Neither — all plants need full sunlight"],
+a:1,w:"Late successional species are shade tolerant (can grow under forest canopy). Pioneers need full sun (they colonize open, exposed areas). Late successional also: produce few large seeds, low dormancy, slow growth, large max size, LOW shoot:root ratio (2:2).",
+src_label:"L17 Lecture Notes"},
+
+{t:"Succession",type:"Example",src:"Notes",
+q:"Primary succession at Krakatau: after the 1883 massive volcanic eruption, the island was completely sterilized. Recolonization over 100 years showed that WIND-dispersed species accumulated fastest, then ANIMAL-dispersed, then SEA-dispersed. This illustrates:",
+o:["All species recolonize at the same rate","Dispersal mode and ability determine colonization rate — wind-dispersed arrive first because wind carries propagules over long distances quickly","Temperature was the only factor controlling colonization rate","Sea-dispersed species always colonize islands first"],
+a:1,w:"Krakatau graph: cumulative species by dispersal mode over 1883-1983. Wind-dispersed peaked fastest (~140 species), then animal-dispersed, then sea-dispersed. Dispersal ability is a major driver of succession rate.",
+src_label:"L17 Lecture Notes"},
+
+{t:"Succession",type:"Example",src:"Notes",
+q:"Secondary succession from field to forest: Field (crabgrass) → Year 1-2 (crabgrass, ragweed, horseweed) → Years 3-25 (broomsedge, perennial flowers, shrubs, pines) → Years 25-100 (pine forest, hardwood understory) → Years 100-200 (remnant pines, young oak/hickory) → Years 200+ (oak-hickory climax forest). The CLIMAX COMMUNITY is:",
+o:["The crabgrass field stage","The pine forest stage at years 25-100","The oak-hickory forest — the final relatively stable stage under these environmental conditions","The broomsedge and perennial flower stage"],
+a:2,w:"Climax community = final seral stage that has reached steady state. Here: oak-hickory forest at 200+ years. Climax community assumptions: stable composition + constant environmental conditions.",
+src_label:"L17 Lecture Notes"},
+
+{t:"Succession",type:"Definition",src:"Notes",
+q:"Three mechanisms of succession: FACILITATION (early species facilitates/benefits later species), INHIBITION (early species decreases probability for later species), TOLERANCE (probability depends on dispersal ability and physical environment — early species have neutral effects). In the barnacle→macroalgae example, acorn barnacles FACILITATE macroalgae by increasing their probability of establishment. Which mechanism is this?",
+o:["Inhibition — barnacles block macroalgae","Tolerance — barnacles have no effect on macroalgae","Facilitation — barnacles modify the substrate in ways that help macroalgae establish","Competitive exclusion — barnacles prevent macroalgae"],
+a:2,w:"Facilitation model: early species (acorn barnacles) modify conditions in ways that BENEFIT later species (macroalgae). The barnacle graph shows macroalgae establishing AFTER barnacles, not before — facilitation sequence.",
+src_label:"L17 Lecture Notes"},
+
+{t:"Succession",type:"Graph",src:"Notes",
+q:"Succession and richness graphs: After a disturbance that eliminates most species, richness starts near zero. During succession, species richness INCREASES RAPIDLY, followed by a PLATEAU and then a SMALL DECLINE. This pattern was shown for woody plants (years), birds (decades), and algae (months). What does the slight decline near climax indicate?",
+o:["Species continue to be added indefinitely","Succession reverses itself near climax","Competitively dominant late-successional species begin to exclude some of the earlier colonizers, slightly reducing richness near climax","Richness was incorrectly measured"],
+a:2,w:"The slight decline near climax occurs because dominant late-successional species competitively exclude some earlier species. The pattern (rapid increase → plateau → slight decline) was shown for multiple groups on very different time scales.",
+src_label:"L17 Lecture Notes"},
+
+{t:"Succession",type:"Example",src:"Notes",
+q:"The succession model diagram: No Life → Pioneer Stage → Intermediate Stage → Climax Stage. A RED arrow (primary succession) starts at 'No Life.' A BLUE arrow (secondary succession) bypasses 'No Life' and starts at Pioneer Stage. Some Life can feed back to Intermediate Stage. This means in secondary succession:",
+o:["You must still start from completely bare rock","You skip the No Life stage because soil already exists — you begin directly with pioneer plant colonizers that require minimal soil","You skip all the way to the climax community immediately","The succession model does not apply to secondary succession"],
+a:1,w:"Secondary succession bypasses No Life because soil (organic matter, nutrients, possibly seed banks) is already present. You don't need lichens/mosses to build soil from bare rock. Start directly with pioneer plants → intermediate communities → climax.",
+src_label:"L17 Lecture Notes"},
+
+// ══════════════ ADDITIONAL SLIDES QUESTIONS (25) ══════════════
+{t:"Predation",type:"Definition",src:"Slides",
+q:"Crypsis is camouflage that either allows an individual to match its environment OR breaks up the outline of an individual to blend in better with the background. This is a defense against:",
+o:["Parasites","Competitors","Predators — makes the prey harder to detect","Disease"],
+a:2,w:"Crypsis = camouflage defense against predators. Makes prey harder to detect and capture. Examples: stick insects matching bark, flatfish matching sandy seafloor.",
+src_label:"L11 Lecture Slides"},
+
+{t:"Predation",type:"TrueFalse",src:"Slides",
+q:"Some predators have INNATE aversions to aposematic (warning) colors; others must LEARN to avoid them. True or False?",
+o:["True","False"],
+a:0,w:"True — some predators are born with aversion to warning colors (innate). Others learn through bad experiences with unpalatable prey. Both mechanisms help prey with warning coloration survive.",
+src_label:"L11 Lecture Slides"},
+
+{t:"Parasitism",type:"Definition",src:"Slides",
+q:"The R₀ (reproductive ratio) represents the number of secondary cases produced by a primary case. If R₀ > 1, the infection spreads. If R₀ < 1, the infection fails to spread. On the SIR model graph, the infected curve rises and falls. The infection fails when:",
+o:["The susceptible population is too large","R₀ < 1 — each infected individual produces fewer than one new case on average","R₀ > 1 — the infection is spreading rapidly","The recovered population disappears"],
+a:1,w:"SIR model: R₀ < 1 = infection fails (each case generates < 1 new case → epidemic dies out). R₀ > 1 = infection spreads. The two curves on the graph show the threshold between spreading and failing.",
+src_label:"L12 Lecture Slides"},
+
+{t:"Competition",type:"Definition",src:"Slides",
+q:"Leibig's law of the minimum: population growth is limited by the resource that is most scarce relative to the demand. When two species compete for a single limiting resource, the species that persists is the one that can drive down the abundance of that resource to the LOWEST level. The Synedra vs. Asterionella example demonstrates this with:",
+o:["Temperature as the limiting factor","Silica as the limiting resource — Synedra wins by depleting silica to a lower level than Asterionella can tolerate","Light as the limiting factor","Space as the limiting resource"],
+a:1,w:"Silica is the limiting resource for diatoms. Synedra and Asterionella have different carrying capacities for silica. When together, Synedra can reduce silica to a level too low for Asterionella → Synedra wins. The winner drives the resource to the lowest level.",
+src_label:"L13 Lecture Slides"},
+
+{t:"Competition",type:"Example",src:"Slides",
+q:"Two species of Paramecium (P. aurelia and P. caudatum) compete with bacteria as the limiting resource. When grown together, P. aurelia reaches ~200 individuals while P. caudatum goes to 0. This is an example of:",
+o:["Mutualism between the two Paramecium species","Competitive exclusion — P. aurelia outcompetes and eliminates P. caudatum when both are limited by the same resource","Apparent competition — both species are preyed upon","Resource partitioning allowing coexistence"],
+a:1,w:"Classic competitive exclusion principle: two species limited by the same resource cannot coexist indefinitely. P. aurelia drives P. caudatum to local extinction when competing for bacteria.",
+src_label:"L13 Lecture Slides"},
+
+{t:"Mutualism",type:"Example",src:"Slides",
+q:"Mycorrhizas: fungi help plants obtain water, N and P; plants provide fungi with sugars from photosynthesis. Plants and bacteria: legumes form nodules, provide Rhizobium with photosynthates, bacteria fix N₂ into NH₃. Both are examples of plant resource acquisition through mutualism. What do BOTH these mutualisms have in common?",
+o:["Both involve the plant obtaining carbon","Both involve the plant obtaining nitrogen or phosphorus in exchange for photosynthate (carbon/sugar)","Both involve the plant obtaining water only","Both are obligate mutualisms that cannot survive without each other"],
+a:1,w:"Both mycorrhizas AND legume-Rhizobium mutualisms involve plants trading photosynthates (sugars) for nutrients (N or P) that the plant cannot easily obtain on its own. Carbon for nutrients — the common theme.",
+src_label:"L14 Lecture Slides"},
+
+{t:"Mutualism",type:"Definition",src:"Slides",
+q:"Flower pollination by: bee, butterfly, hummingbird, bat, moth. Plants have evolved morphologies and reward mechanisms to entice pollinators. The plant provides nectar/pollen; the pollinator transfers pollen between flowers. This interaction is classified as:",
+o:["Parasitism — pollinators steal nectar from the plant","Commensalism — only the pollinator benefits","Mutualism — plant gets pollinated (reproductive benefit); pollinator gets food (nectar/pollen)","Competition — plant and pollinator compete for the same flowers"],
+a:2,w:"Classic pollination mutualism: plant provides food reward (nectar, pollen); pollinator provides the service of transferring pollen between flowers (enabling plant reproduction). Both benefit = mutualism (+/+).",
+src_label:"L14 Lecture Slides"},
+
+{t:"Communities",type:"Definition",src:"Slides",
+q:"On an ecotone graph (Species Abundance vs. Distance Along a Transect), the ecotone is marked by an arrow where:",
+o:["All species reach their maximum abundance simultaneously","One dominant species' abundance drops sharply while new species begin to increase — the transition zone between two communities","Species richness stays constant throughout","Temperature changes abruptly but species don't respond"],
+a:1,w:"Ecotone on graph: the point where dominant species of community 1 drop off and dominant species of community 2 begin to rise. Sharp transition in species composition over a short distance.",
+src_label:"L15 Lecture Slides"},
+
+{t:"Structure",type:"Definition",src:"Slides",
+q:"Species diversity incorporates both RICHNESS (number of species) and EVENNESS (degree of similarity in relative abundance). Two communities with identical richness can have very different diversity if their evenness differs. Community B (all species common) has HIGHER evenness than Community A (all but one species rare). True or False?",
+o:["True","False"],
+a:0,w:"True — from lecture slides: Community A has one dominant species with all others rare = low evenness. Community B has all species at similar abundance = high evenness. Same richness, Community B is more diverse.",
+src_label:"L16 Lecture Slides"},
+
+{t:"Structure",type:"Example",src:"Slides",
+q:"The Eucalyptus plantation vs. Primary forest rank-abundance comparison shows: Plantation = LOW richness, HIGH evenness. Forest = HIGH richness, LOW evenness. In terms of the Shannon-Wiener index, which likely has HIGHER H'?",
+o:["The plantation — because high evenness always beats high richness","Cannot determine without calculating","The primary forest — despite lower evenness, the much higher richness typically gives a higher H' than a few evenly distributed species","Both are always equal"],
+a:2,w:"In practice, high richness usually generates higher H' than low richness with high evenness, assuming at least moderate evenness. The forest has many more species — even with lower evenness, H' is typically higher. (No calculation needed — conceptual understanding.)",
+src_label:"L16 Lecture Slides"},
+
+{t:"Succession",type:"TrueFalse",src:"Slides",
+q:"Terrestrial succession is NOT a simple linear process. The best approach to studying it is a combination of data and research methods including chronosequences, pollen records, and long-term studies of locations. True or False?",
+o:["True","False"],
+a:0,w:"True — direct quote from lecture: 'Terrestrial succession is not a simple linear process.' Multiple pathways, disturbances, and feedbacks exist. Best studied by combining chronosequences, pollen records, and long-term field studies.",
+src_label:"L17 Lecture Slides"},
+
+{t:"Succession",type:"Definition",src:"Slides",
+q:"Climax community assumptions: (1) a stable composition of the community, (2) constant environmental conditions. Some ecologists argue climax communities are never fully stable because:",
+o:["Succession always reverses itself","Environmental conditions are never truly constant — disturbances and climate variation can disrupt any apparent stability","All species eventually go extinct","Pioneer species always return to disrupt the climax"],
+a:1,w:"The climax community concept assumes stable composition + constant environment. In reality, disturbances (fire, storm, climate change) constantly disrupt communities. True climax stability may be an idealized endpoint.",
+src_label:"L17 Lecture Slides"},
+
+{t:"Predation",type:"Example",src:"Slides",
+q:"Active hunting strategies: predators spend most of their time moving around looking for prey. Ambush (sit-and-wait) hunting strategies: wait for a potential prey to pass by. Which strategy is likely better for catching prey in dense vegetation where visual detection is difficult?",
+o:["Active hunting — moving around increases encounters","Ambush — waiting in dense vegetation for prey to come close maximizes capture success when visibility is poor","Both strategies are equally effective in dense vegetation","Neither strategy works in dense vegetation"],
+a:1,w:"Ambush hunting is advantageous when visibility is low — predator hides and waits. Active hunting works better in open environments where prey can be spotted and chased. Many ambush predators (chameleons, crocodiles, some spiders) use dense cover.",
+src_label:"L11 Lecture Slides"},
+
+{t:"Parasitism",type:"Comparison",src:"Slides",
+q:"Helminths are 'worms': Platyhelminthes, Nematoda, and 'Acanthocephala'. Flatworms and roundworms are the most diverse. Helminths have two types of hosts: INTERMEDIATE host (development/asexual multiplication) and DEFINITIVE (final) host (sexual maturation/reproduction). The liver fluke Clonorchis sinensis: humans are the _____ host.",
+o:["Intermediate host — humans develop larval stages","Definitive (final) host — the parasite sexually matures in the human liver","Neither — humans are not affected by Clonorchis","Vector host — humans carry but don't support the parasite"],
+a:1,w:"Clonorchis sinensis (Chinese liver fluke): humans are the definitive host (parasite sexually matures in liver). Eggs leave in feces → snail (intermediate host 1) → fish (intermediate host 2) → human eats raw/undercooked fish → cycle repeats.",
+src_label:"L12 Lecture Slides"},
+
+{t:"Competition",type:"Definition",src:"Slides",
+q:"Resources: anything an organism consumes or uses that can cause an increase in population growth rate when it becomes more available. Types: NONRENEWABLE (not regenerated — e.g., rocks for intertidal attachment), RENEWABLE (constantly regenerated — e.g., seeds), EXTERNAL SOURCE (consumers reduce availability but can't affect supply — e.g., dead leaves from forest), INTERNAL SOURCE (originated within ecosystem — competitors can affect supply AND demand). Seeds in a desert are what type of resource?",
+o:["Nonrenewable — seeds cannot be regenerated","Renewable — seeds are constantly regenerated by plants","External source — seeds fall from outside the ecosystem","Internal source — seeds are produced within the ecosystem and competitors can affect supply"],
+a:3,w:"Seeds are an INTERNAL source resource: produced within the ecosystem by plants. Competitors (rodents AND ants) can affect both the demand (consuming seeds) and the supply (by affecting plant reproduction). This is why rodent-ant competition is intense.",
+src_label:"L13 Lecture Slides"},
+
+{t:"Mutualism",type:"TrueFalse",src:"Slides",
+q:"Mutualisms can have effects not just on the two interacting species but also on populations, communities, and ecosystems. True or False?",
+o:["True","False"],
+a:0,w:"True — from lecture: mutualisms can have effects on populations, communities, and ecosystems. Example: mycorrhizas affect entire forest community structure; coral reefs (coral-algae mutualism) support the most biodiverse marine ecosystems.",
+src_label:"L14 Lecture Slides"},
+
+{t:"Communities",type:"TrueFalse",src:"Slides",
+q:"Scientists often study only one taxonomic or functional group in a community because identifying every species is extremely difficult. A researcher studying only birds in a forest is studying a TAXONOMIC group. A researcher studying all pollinators (bees, butterflies, hummingbirds, bats) is studying an ECOLOGICAL GUILD. True or False?",
+o:["True","False"],
+a:0,w:"True — birds = taxonomic group (based on classification). Pollinators = ecological guild (based on shared ecological role: transferring pollen). The same organism can belong to both a taxonomic group AND a guild simultaneously.",
+src_label:"L15 Lecture Slides"},
+
+{t:"Structure",type:"Definition",src:"Slides",
+q:"Relative abundance = number of individuals of species i / total number of individuals in the community (n/N). Community 1 has crabs, crabs, and starfish: Richness = 2, Abundances = many crabs, few starfish. Community 2 has crabs, starfish, and snails: Richness = 3, Abundances = roughly equal. Which community has higher relative abundance of the dominant species?",
+o:["Community 2 — more species means more dominance","Community 1 — with only 2 species and crabs being very abundant, the dominant species (crabs) has higher relative abundance","Both have equal relative abundance of dominants","Relative abundance cannot be determined without exact counts"],
+a:1,w:"Community 1: fewer species, one clearly dominant (crabs) = high relative abundance for the dominant. Community 2: more species, more evenly distributed = lower relative abundance per species. Higher relative abundance of dominant = lower evenness.",
+src_label:"L16 Lecture Slides"},
+
+{t:"Succession",type:"Example",src:"Slides",
+q:"Animal succession during secondary succession (bare field → forest): Grasshopper sparrow and field sparrow (grassland) → Yellowthroat and red-eyed vireo (grass-shrub) → Wood thrush (pine forest) → Black-and-white warbler (oak-hickory climax). This shows that:",
+o:["Animals are unaffected by plant succession","Animal community composition changes in parallel with plant community succession — animals track the structural changes in vegetation","All bird species are present at all stages","Only pioneer bird species colonize successional habitats"],
+a:1,w:"Animal succession tracks plant succession. As vegetation changes (grassland → shrubs → pines → hardwood forest), the bird community changes too. Each bird species is associated with a particular vegetation structure/successional stage.",
+src_label:"L17 Lecture Slides"},
+
+{t:"Predation",type:"TrueFalse",src:"Slides",
+q:"Isle Royale data (wolves and moose) shows that population fluctuations of predators and prey can be caused by factors OTHER than predation alone — such as resources, disease, and environmental variation. True or False?",
+o:["True","False"],
+a:0,w:"True — Isle Royale wolf-moose graph shows fluctuations are complex. Not just predator-prey cycling — disease outbreaks, harsh winters, food availability, and other factors also drive population changes. Population cycles have multiple causes.",
+src_label:"L11 Lecture Slides"},
+
+{t:"Parasitism",type:"TrueFalse",src:"Slides",
+q:"Viruses are composed of a genome of nucleic acid surrounded by a protein coat called a capsid. They reproduce within cells using the cell's metabolic pathways. HIV (AIDS), West Nile Virus, and COVID-19 are all examples of viral diseases. True or False?",
+o:["True","False"],
+a:0,w:"True — all three are viral diseases. HIV = AIDS (immune system), West Nile = transmitted by mosquitoes, affects birds and humans. COVID-19 = coronavirus. All are intracellular endoparasites (reproduce inside host cells).",
+src_label:"L12 Lecture Slides"},
+
+{t:"Competition",type:"TrueFalse",src:"Slides",
+q:"Herbivores can alter the outcome of competition between plant species. In the goldenrod example: when beetles (specialized on goldenrod) were removed with insecticide, goldenrod grew tall and outcompeted other plants. With beetles present, goldenrod was reduced and other plants coexisted. True or False?",
+o:["True","False"],
+a:0,w:"True — herbivory altered competitive outcomes. Goldenrod is competitively dominant (can grow >1m tall and shade competitors). Beetles suppress goldenrod, allowing other plants to coexist. Remove herbivore → competitive dominant takes over.",
+src_label:"L13 Lecture Slides"},
+
+{t:"Mutualism",type:"Definition",src:"Slides",
+q:"Types of mutualisms: GENERALIST (interacts with many other species), SPECIALIST (interacts with one or a few closely related species), OBLIGATE (two species require each other to persist), FACULTATIVE (interaction not critical to persistence of either species). Hummingbirds that can feed from many flower species are what type?",
+o:["Obligate specialist","Generalist facultative mutualist — interacts with many species and can survive without any single partner","Obligate mutualist — cannot survive without flowers","Specialist mutualist — depends on one flower species"],
+a:1,w:"Hummingbirds can feed from many flower species = generalist. They don't require any single species = facultative. Many mutualisms are facultative generalist — neither partner is strictly dependent on the other.",
+src_label:"L14 Lecture Slides"},
+
+{t:"Communities",type:"Definition",src:"Slides",
+q:"Two extreme views of communities (Clements vs. Gleason): The community that functions as a superorganism with various species connected like parts of the body — this is the view of:",
+o:["Henry Gleason — chance association of species","Frederic Clements — community as a superorganism","Robert MacArthur — island biogeography","Charles Elton — food web structure"],
+a:1,w:"Clements = superorganism view (tightly integrated, like a body with interconnected parts). Gleason = individualistic view (chance association based on each species' own requirements). Modern ecology leans toward Gleason.",
+src_label:"L15 Lecture Slides"},
+
+{t:"Structure",type:"Example",src:"Slides",
+q:"The butterfly community example: Community A has 4 species with abundances 12, 1, 1, 1. Community B has 4 species with abundances 5, 5, 5, 5. Both have Richness = 4. Community B has higher EVENNESS. From lecture: 'Community 1 has greater evenness' (referring to the equal-abundance community). What does this mean for overall diversity?",
+o:["Community A is more diverse because it has one dominant species","Community B is more diverse because higher evenness means a more equal distribution of individuals across species","Both are equally diverse since richness is identical","Diversity cannot be compared between communities with equal richness"],
+a:1,w:"Higher evenness = more diverse when richness is equal. Community B (5,5,5,5) has higher evenness = higher diversity. Community A (12,1,1,1) has low evenness = dominated by one species = lower diversity despite same richness.",
+src_label:"L16 Lecture Slides"},
+
+{t:"Succession",type:"Definition",src:"Slides",
+q:"A chronosequence is a sequence of communities that develop over time at a given location — used to study succession by observing communities at different stages SIMULTANEOUSLY rather than waiting hundreds of years. Pioneer species are the earliest species to arrive at a site. A seral stage (sere) is:",
+o:["The final climax community only","A stage during the process of succession — the entire sequence from bare rock through intermediate communities to climax","Only the first colonization event","The period after climax community is disturbed"],
+a:1,w:"Seral stage (sere) = any stage in the succession sequence. Bare rock → lichens/mosses (seral stage 1) → herbs/grasses (seral stage 2) → shrubs (seral stage 3) → forest (climax). Chronosequence = snapshot of multiple seral stages across space.",
+src_label:"L17 Lecture Slides"},
+
+// ══════════════ COLD RECALL — SHORT PROMPT (20) ══════════════
+{t:"Predation",type:"Definition",src:"Slides",
+q:"What is aposematism?",
+o:["Camouflage matching the background","Warning coloration associated with distastefulness","A parasite manipulating host behavior","An ambush hunting strategy"],
+a:1,w:"Aposematism = warning coloration. Distastefulness evolves alongside conspicuous colors/patterns. Predators learn or have innate aversions. Eastern Coral Snake is the classic example from lecture."},
+
+{t:"Predation",type:"Definition",src:"Slides",
+q:"What is crypsis?",
+o:["Toxic chemical secreted by prey","Warning coloration signaling danger","Camouflage — matching the environment or breaking up body outline to blend with background","A behavioral alarm call defense"],
+a:2,w:"Crypsis = camouflage. Allows individual to match environment OR disrupts body outline so predator can't detect it. Different from aposematism (which advertises presence)."},
+
+{t:"Parasitism",type:"Definition",src:"Slides",
+q:"What is a pathogen?",
+o:["Any organism that lives in or on a host","A parasite that causes infectious disease — symptoms and harm to the host","A virus that only infects plants","A harmless endoparasite"],
+a:1,w:"Pathogen = parasite that causes disease. Many parasites are NONpathogenic (harmless). Pathogens specifically cause infectious disease with symptoms that harm the host."},
+
+{t:"Parasitism",type:"Definition",src:"Notes",
+q:"What are prions?",
+o:["Bacteria that infect the brain","Viruses that cause spongiform encephalopathy","Misfolded proteins — NOT parasites — that replicate by converting normal proteins to their shape; e.g., mad cow disease","Fungi that infect the nervous system"],
+a:2,w:"Prions: begin as normal brain proteins, fold incorrectly, become pathogenic. Replicate by inducing other proteins to misfold. NOT organisms = NOT parasites. Examples: mad cow disease, chronic wasting disease in deer/elk/moose."},
+
+{t:"Competition",type:"Definition",src:"Slides",
+q:"What is allelopathy?",
+o:["A mutualism between plants and soil fungi","A behavioral defense against predators","An organism using chemicals to harm its competitors","The ability of a species to tolerate abiotic stress"],
+a:2,w:"Allelopathy = interference competition using chemicals. Plants release compounds into soil that reduce growth of neighboring competitor plants. Example from lecture: diagram showing reduced growth of neighbouring plants."},
+
+{t:"Competition",type:"Definition",src:"Slides",
+q:"What is apparent competition?",
+o:["Two species directly competing for the same limiting resource","Two species having a negative effect on each other through a shared predator, parasite, or herbivore — not through direct resource use","Intraspecific competition that appears to be interspecific","Two species competing for territory through aggressive displays"],
+a:1,w:"Apparent competition: negative interaction mediated through a shared 'enemy' (predator/parasite/herbivore). Species seem to compete but actually don't share a resource — they share a natural enemy. Example: pheasant-partridge-nematode from notes."},
+
+{t:"Mutualism",type:"Definition",src:"Slides",
+q:"What is commensalism?",
+o:["Both species benefit (+/+)","One benefits, one is harmed (+/-)","One benefits, the other is neither helped nor harmed (+/0)","Both species are harmed (-/-)"],
+a:2,w:"Commensalism = +/0. One species benefits; the other is completely unaffected. Example: fish sheltering in kelp forests. True commensalism is hard to confirm because close interactions often affect both partners."},
+
+{t:"Mutualism",type:"Definition",src:"Slides",
+q:"What is an obligate mutualist?",
+o:["A species that interacts with many partners","A species that interacts with only one partner species","A species that REQUIRES its mutualistic partner to persist — the interaction is critical for survival","A species that can survive without any mutualistic partner"],
+a:2,w:"Obligate mutualist: cannot survive without the partner. The interaction is CRITICAL for persistence of at least one species. Contrast with facultative = beneficial but not essential."},
+
+{t:"Communities",type:"Definition",src:"Slides",
+q:"What is an ecotone?",
+o:["The dominant species in a community","A boundary created by sharp environmental changes over a short distance with major change in species composition","The final stable stage of succession","A group of species with similar ecological roles"],
+a:1,w:"Ecotone = community boundary. Sharp transition in: (1) environmental conditions and (2) species composition. Occurs over a relatively short distance. Visualized as crossing curves on a species abundance vs. distance graph."},
+
+{t:"Communities",type:"Definition",src:"Slides",
+q:"What is a guild?",
+o:["A taxonomic classification based on evolutionary relationships","A group of species that use the same resources and have similar ecological roles, regardless of taxonomy","All species at the same trophic level","All species in a single community"],
+a:1,w:"Guild = functional/ecological group defined by shared resource use and ecological role. Example: pollinators (bees, butterflies, hummingbirds, bats) — all pollinate flowers regardless of their taxonomy."},
+
+{t:"Structure",type:"Definition",src:"Slides",
+q:"What is species evenness?",
+o:["The total number of species in a community","The total biomass of all species combined","The degree of similarity in relative abundance of species in a community","The rate at which new species colonize a community"],
+a:2,w:"Evenness = how similar species are in relative abundance. High evenness = all species roughly equal. Low evenness = one or few dominant species, rest rare. Combine with richness to get diversity (H')."},
+
+{t:"Structure",type:"Definition",src:"Slides",
+q:"What is a keystone species?",
+o:["The most abundant species in a community","The largest predator in an ecosystem","A species that substantially affects community structure despite not being particularly numerous","Any species that produces the most biomass"],
+a:2,w:"Keystone species: disproportionately large effect on community structure relative to its abundance. Removing it causes major community change. Analogy: keystone in an arch — remove it and the structure collapses."},
+
+{t:"Structure",type:"Definition",src:"Slides",
+q:"What is an ecosystem engineer?",
+o:["A species that occupies the top trophic level","An organism that physically modifies habitat structure in ways that affect many other species","The most diverse species in a community","A pioneer species in succession"],
+a:1,w:"Ecosystem engineers physically modify habitat structure. Examples: beavers (build dams → create ponds), cows/deer (hoofprint holes trap insects). Their modifications change conditions for many other species."},
+
+{t:"Succession",type:"Definition",src:"Slides",
+q:"What is a climax community?",
+o:["The first community to colonize bare rock","Any community that experiences frequent disturbances","The final relatively stable seral stage — a community that has reached steady state under particular environmental conditions","A community dominated entirely by pioneer species"],
+a:2,w:"Climax community = final stable stage of succession. Steady state under given environmental conditions. Assumptions: stable species composition + constant environment. Some ecologists debate whether true climax stability exists."},
+
+{t:"Succession",type:"Definition",src:"Slides",
+q:"What are pioneer species?",
+o:["The final dominant species in a climax community","The largest and most long-lived trees in a forest","The earliest species to colonize a new or disturbed site","Species found only in tropical environments"],
+a:2,w:"Pioneer species = first colonizers. Arrive earliest, tolerate harsh conditions (no soil, extreme temperature, full sun). Classic terrestrial pioneers: lichens and mosses on bare rock. Traits: small seeds, great dispersal, rapid growth."},
+
+{t:"Succession",type:"Definition",src:"Slides",
+q:"What is the facilitation model of succession?",
+o:["Early species inhibit later species from establishing","Early species have no effect on later species","Early species modify the environment in ways that BENEFIT and increase the probability of later species establishing","Succession is controlled only by climate and abiotic factors"],
+a:2,w:"Facilitation: early species make conditions better for later species. Example: acorn barnacles facilitate macroalgae establishment. Contrast: Inhibition (early species block later ones), Tolerance (neutral effects)."},
+
+{t:"Predation",type:"Definition",src:"Notes",
+q:"What is a parasitoid?",
+o:["A parasite that never kills its host","An organism whose larva lives on or in a host (usually another insect), slowly consuming it and eventually killing it","A predator that acts like a parasite","A virus that infects insects only"],
+a:1,w:"Parasitoid: intermediate between parasite (lives in/on host, consumes slowly) and predator (always kills). Larva consumes host gradually then kills it. Orders Hymenoptera and Diptera. Are they predators or parasites? Both — in between."},
+
+{t:"Parasitism",type:"Definition",src:"Slides",
+q:"What is the definitive (final) host of a parasite?",
+o:["The host where the parasite develops through larval stages asexually","The host where the parasite sexually matures and reproduces","The host that is always killed by the parasite","The host that is most resistant to the parasite"],
+a:1,w:"Definitive (final) host = where the parasite sexually matures and reproduces. Intermediate host = where larval development and asexual multiplication occur. Example: in liver fluke — humans are definitive host."},
+
+{t:"Competition",type:"Definition",src:"Slides",
+q:"What is the competitive exclusion principle?",
+o:["All competing species eventually coexist through niche partitioning","Two species cannot coexist indefinitely when they are both limited by the same resource","Competition always favors the larger or stronger species","Resources in nature are never truly limiting"],
+a:1,w:"Competitive exclusion: two species limited by the SAME resource cannot coexist indefinitely — one will eventually exclude the other. Demonstrated by Paramecium aurelia vs. P. caudatum competing for bacteria."},
+
+{t:"Communities",type:"Definition",src:"Slides",
+q:"What is species richness?",
+o:["The proportion of individuals represented by each species","The total biomass of all species","Simply the NUMBER of species present in a community","The degree of similarity in abundance among species"],
+a:2,w:"Species richness = count of species in a community. Just the NUMBER — does not account for relative abundance. Richness alone doesn't tell you about diversity — you also need evenness."},
+
+// ══════════════ GRAPH INTERPRETATION — TEXT-BASED (15) ══════════════
+{t:"Predation",type:"Graph",src:"Slides",
+q:"GRAPH: A graph shows TWO populations over time (1850–1930). One population (hares) peaks first at ~160,000. The second population (lynx) peaks later at ~9,000. The hare peak occurs in roughly 1865, 1875, 1890, 1905, 1920. Lynx peaks occur ~2 years AFTER each hare peak. What does this graph show?",
+o:["Hare and lynx populations cycle independently with no relationship","Lynx populations are always larger than hare populations","Predator-prey population cycles — hare (prey) peaks first, lynx (predator) lags ~2 years behind","Both populations decline steadily over time due to hunting"],
+a:2,w:"Classic snowshoe hare & Canada lynx graph. Synchrony with 9-10 year cycles. Lynx lags ~2 years behind hare = predator responds to prey abundance with delay. Predator-prey interaction drives the oscillations (though other factors also contribute)."},
+
+{t:"Parasitism",type:"Graph",src:"Slides",
+q:"GRAPH: SIR model shows three curves over time. 'Susceptible individuals' starts at 100%, drops to near 0%. 'Infected individuals' rises then falls (bell curve). 'Recovered individuals' rises from 0 to ~80%. Two arrows mark R₀ > 1 (infection spreads) and R₀ < 1 (infection fails). What happens to the infected curve when R₀ < 1?",
+o:["The infected curve rises sharply and stays high indefinitely","The infected curve never rises significantly — the infection fails to spread and dies out","The susceptible curve stays at 100%","The recovered curve drops to zero"],
+a:1,w:"When R₀ < 1: each infected individual produces < 1 new case → epidemic dies out. Infected curve barely rises and quickly falls to 0. When R₀ > 1: epidemic spreads, infected curve forms a high bell shape, susceptible curve drops rapidly."},
+
+{t:"Competition",type:"Graph",src:"Slides",
+q:"GRAPH: Two diatom species (Asterionella and Synedra) grown together competing for silica. Synedra population rises to ~10⁶ cells/mL then stays high. Asterionella rises briefly then crashes to ~0. Silica concentration (right axis) drops from ~20 µM to near 0. What does this graph demonstrate?",
+o:["Both species coexist at equal abundances","Asterionella outcompetes Synedra by depleting silica faster","Competitive exclusion — Synedra drives silica to a level too low for Asterionella, causing its local extinction","Mutualism between the two diatom species"],
+a:2,w:"Leibig's law of minimum + competitive exclusion. Synedra can tolerate lower silica than Asterionella. As both consume silica, concentration drops. Synedra persists; Asterionella crashes when silica hits its minimum tolerance. Winner = species that depletes resource to lower level."},
+
+{t:"Competition",type:"Graph",src:"Slides",
+q:"GRAPH: Intertidal zone diagram shows upper zone (Chthamalus/stellate barnacles), lower zone (Semibalanus/rock barnacles). Arrows show: 'Rock barnacles removed → stellate barnacles move into lower zone' AND 'Stellate barnacles removed → rock barnacles do NOT move up (desiccation kills them).' What does this asymmetry reveal?",
+o:["Both species are excluded from their respective zones by competition","Stellate barnacles are excluded from lower zones by competition (rock barnacles); rock barnacles are excluded from upper zones by abiotic conditions (desiccation)","Only abiotic conditions determine barnacle distribution","Rock barnacles are the keystone species"],
+a:1,w:"Asymmetric experiment: stellate CAN survive lower (shown by removal) but competition excludes them (realized < fundamental niche). Rock barnacles CANNOT survive upper zones even when stellate removed (abiotic limit = fundamental niche boundary). Different factors limit each species in different zones."},
+
+{t:"Mutualism",type:"Graph",src:"Slides",
+q:"GRAPH: Acacia tree survival over time (Oct to Oct, one year). 'With ants' line starts at 100%, stays near 90% at end. 'Without ants' line starts at 100%, drops to ~45% by August-September. Lines diverge most during dry season (Jun-Aug). What does this graph demonstrate?",
+o:["Ants have no effect on acacia survival","Ants slightly harm acacia trees","The ant-acacia mutualism provides a significant, measurable survival benefit — trees with ants survive at nearly double the rate of trees without ants","Abiotic factors (drought) are the only survival determinant"],
+a:2,w:"Survival graph directly quantifies the mutualism benefit. ~90% vs ~45% survival = ants roughly double tree survival. Divergence peaks in dry season when herbivory pressure is highest — ants defend trees from herbivores when plants are most stressed and valuable to defend."},
+
+{t:"Communities",type:"Graph",src:"Slides",
+q:"GRAPH: Ecotone graph. X-axis = Distance Along a Transect. Y-axis = Species Abundance. Three bell-curve shapes: left curves (Species 1, 2) peak early; right curves (Species 3, 4) peak late; an arrow labeled 'Ecotone' points to the zone where the curves cross/transition. What does the Ecotone represent here?",
+o:["The point of maximum total species abundance","The zone where species 1 and 2 reach their maximum abundance","The transition zone where the composition of dominant species shifts — community 1 species decline and community 2 species begin to dominate","The area with the lowest total species richness"],
+a:2,w:"Ecotone on graph = the transition zone where dominant species change. Left-side species decline, right-side species rise. Sharp transition = ecotone. Can also be seen as crossing point of declining and rising abundance curves. Corresponds to sharp change in abiotic conditions."},
+
+{t:"Structure",type:"Graph",src:"Slides",
+q:"GRAPH: Rank-abundance curves. X-axis = Ranked abundance (sp.1 most abundant → sp.5 least). Y-axis = Relative abundance (log scale). Community A: gradual slope, 5 species. Community B: steep slope, 5 species. Which community has HIGHER evenness?",
+o:["Community B — steeper slope means more even distribution","Community A — gradual (flatter) slope means species are more similar in relative abundance (more even)","Both have equal evenness","Evenness cannot be read from rank-abundance curves"],
+a:1,w:"Flatter slope = higher evenness (species more similar in abundance). Steeper slope = lower evenness (large differences between most and least abundant). Community A (flat) = high evenness. Community B (steep) = low evenness. Key rule: STEEPER = LOWER evenness."},
+
+{t:"Structure",type:"Graph",src:"Notes",
+q:"GRAPH: Eucalyptus plantation rank-abundance vs. Primary forest rank-abundance. Plantation curve: short (few species), relatively flat. Forest curve: long (many species), steep drop. Table shows: Plantation = Low Richness, High Evenness. Forest = High Richness, Low Evenness. Which statement is correct?",
+o:["The plantation has higher richness because its curve is flatter","The forest has more species (longer x-axis) but lower evenness (steeper slope); the plantation has fewer species but those few are more equally abundant","Both communities are equally diverse","The plantation has both higher richness and higher evenness"],
+a:1,w:"Forest: HIGH richness (long curve, many species) but LOW evenness (steep slope, big drop from dominant to rare). Plantation: LOW richness (short curve) but HIGH evenness (flat slope, remaining species similar in abundance). Classic trade-off shown in the lizard/Eucalyptus example from lecture."},
+
+{t:"Structure",type:"Graph",src:"Slides",
+q:"GRAPH: Keystone species experiment. Time on x-axis (1963–1973). Y-axis = number of species present. Line 1 (keystone predator PRESENT): stays around 15-20 species throughout. Line 2 (keystone predator ABSENT): drops from ~15 species to ~8 species by 1965 and stays low. What caused the drop in species richness when the predator was removed?",
+o:["Abiotic conditions worsened after 1963","The predator was directly eating too many species","Mussels (competitive dominant) took over all available space and excluded other species — the keystone predator normally prevents this through predation","The other species migrated away voluntarily"],
+a:2,w:"Without sea star (keystone predator): mussels → competitively dominate → exclude barnacles, algae, other species → richness crashes to ~8. With sea star: mussel dominance kept in check → diverse community maintained at ~15-20 species. Keystone predator maintains diversity by preventing competitive exclusion."},
+
+{t:"Succession",type:"Graph",src:"Notes",
+q:"GRAPH: Krakatau recolonization (1883–1983). X-axis = years. Y-axis = cumulative number of species. Three lines: Wind-dispersed (highest, ~140 by 1983), Animal-dispersed (middle, ~80 by 1983), Sea-dispersed (lowest, ~30 by 1983). What does the ORDER of these lines tell us?",
+o:["Sea-dispersed species always colonize volcanic islands first","All three dispersal types colonized at the same rate","Wind-dispersed species colonized fastest because wind can carry propagules over long distances quickly; sea and animal-dispersed species followed later","Animal-dispersed species always outcompete wind-dispersed species"],
+a:2,w:"Krakatau colonization order: Wind > Animal > Sea. Wind dispersal = fastest long-distance transport (can cross hundreds of km of ocean). Animal dispersal = requires animals to reach island first. Sea dispersal = slowest (must float, survive saltwater). Dispersal mode determines succession rate on islands."},
+
+{t:"Succession",type:"Graph",src:"Notes",
+q:"GRAPH: Succession and richness. Three panels showing richness over time for: (a) Woody plants (years to ~160 years), (b) Birds (years to ~160 years), (c) Algae (months to ~20 months). All three panels show the SAME pattern: rise → plateau → slight decline. What does this consistent pattern tell us?",
+o:["Succession only happens on very long time scales","The rise-plateau-slight decline pattern is specific to only one type of organism","This richness pattern during succession is general across very different organisms and time scales — it is a fundamental feature of succession","Richness always increases indefinitely during succession"],
+a:2,w:"The same pattern (rapid increase → plateau → slight decline) appears for woody plants, birds, AND algae — at very different time scales (decades vs. months). This shows the richness pattern is a general feature of succession, not specific to one group. The slight decline = competitive dominants begin excluding earlier colonizers near climax."},
+
+{t:"Predation",type:"Graph",src:"Slides",
+q:"GRAPH: Caribbean islands experiment. X-axis = islands WITH lizards vs islands WITHOUT lizards. Y-axis = Number of spiders (up to 300). Bars for 'without lizards' are much taller (~250) than bars for 'with lizards' (~80). What can we conclude?",
+o:["Lizards and spiders have a mutualistic relationship — lizards help spiders","Spider density is controlled only by abiotic factors","Predators (lizards) limit the abundance (population size) of their prey (spiders) — islands without predators have 3x more spiders","Spiders compete with lizards for food"],
+a:2,w:"Islands without lizards: no predation pressure on spiders → much higher spider density. Islands with lizards: predation limits spider population. Classic demonstration that predators and herbivores can limit the abundance of the species they consume."},
+
+{t:"Competition",type:"Graph",src:"Notes",
+q:"GRAPH: Carnivorous plant (pitcher plant) growth experiment. X-axis: 'Neighbors present (Control)' vs 'Neighbors removed.' Y-axis: Dry mass (g). Two bars per condition: orange (pitchers open) and blue (pitchers closed). 'No neighbors present' bars are TALLER than 'neighbors present' bars. What does this show?",
+o:["Competition helped the carnivorous plant grow better","The carnivorous plant is unaffected by neighboring plants","Competition from neighbors REDUCED the carnivorous plant's growth — removing neighbors increased its dry mass significantly","Open pitchers always grow more than closed pitchers regardless of competition"],
+a:2,w:"Neighbor removal experiment for competition. Removing competitors → plant grows more (higher dry mass). Presence of neighbors = competition for resources (water, light, nutrients) → reduced growth. Directly demonstrates competitive effect on plant performance."},
+
+{t:"Parasitism",type:"Graph",src:"Notes",
+q:"GRAPH: Rabbit mortality from myxoma virus over multiple epidemics (x-axis = number of myxoma epidemics, y-axis = rabbit mortality %). First epidemic: ~90%+ mortality. Each successive epidemic: lower and lower mortality, ending near 25%. What does this declining mortality curve represent?",
+o:["The virus became more lethal over successive epidemics","Random variation with no clear pattern","Coevolution between host and parasite — rabbit populations evolved resistance AND the virus evolved lower lethality, creating a new equilibrium","Rabbits developed a vaccine against the virus"],
+a:2,w:"Declining mortality curve = coevolution in action. Susceptible rabbits died early; resistant rabbits survived and reproduced → resistance spread. Simultaneously, highly lethal virus strains killed hosts too fast (less transmission) → less lethal strains were favored. Both species evolved — classic host-parasite coevolution from notes."},
+
+{t:"Mutualism",type:"Graph",src:"Notes",
+q:"GRAPH: Cleaner fish interaction. X-axis = number of ectoparasites per damselfish. Y-axis = percentage of damselfish mucus and scales in cleaner fish diet. The graph shows a NEGATIVE relationship — as ectoparasite load increases, the cleaner eats LESS mucus/scales. When ectoparasites are rare (x near 0), mucus/scales make up ~30-40% of diet. What does this tell us?",
+o:["Cleaner fish are purely mutualistic and never cheat","Cleaner fish are purely parasitic and always cheat","When few parasites are available to eat, cleaner fish 'cheat' more (eating mucus/scales). When many parasites are present, cleaner fish behave more mutualistically. Shows context-dependency of mutualism","The number of ectoparasites has no effect on cleaner fish behavior"],
+a:2,w:"The negative relationship shows cleaner fish behavior depends on context. Low parasite load → cleaner eats more mucus/scales (cheating). High parasite load → cleaner sticks to removing parasites (mutualistic). Illustrates that mutualisms can shift along a spectrum toward exploitation depending on conditions."},
+
+]; // end Q
+
+// ─── APP STATE ───
+let active=[],idx=0,answered=0,correct=0,log=[],missed=[];
+
+// tag toggles
+['tTags','srcTags','qTags'].forEach(id=>{
+  document.querySelectorAll('#'+id+' .ftag').forEach(el=>{
+    el.addEventListener('click',()=>el.classList.toggle('on'));
+  });
+});
+
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function getTopics(){return[...document.querySelectorAll('#tTags .ftag.on')].map(e=>e.dataset.t);}
+function getSrcs(){return[...document.querySelectorAll('#srcTags .ftag.on')].map(e=>e.dataset.src);}
+function getTypes(){return[...document.querySelectorAll('#qTags .ftag.on')].map(e=>e.dataset.qtype);}
+
+function startN(n){active=shuffle(Q).slice(0,n);go();}
+function startQuiz3Only(){active=shuffle(Q.filter(q=>q.src==='Quiz3'));go();}
+function startColdRecall(){active=shuffle(Q.filter(q=>q.type==='Definition'&&q.q.startsWith('What')));go();}
+function startGraphOnly(){active=shuffle(Q.filter(q=>q.type==='Graph'));go();}
+function startCustom(){
+  const topics=getTopics(),srcs=getSrcs(),types=getTypes(),n=parseInt(document.getElementById('customN').value)||30;
+  let pool=Q.filter(q=>topics.includes(q.t)&&srcs.includes(q.src)&&types.includes(q.type));
+  if(!pool.length)pool=Q;
+  active=shuffle(pool).slice(0,Math.min(n,pool.length));go();
+}
+function go(){
+  idx=0;answered=0;correct=0;log=[];missed=[];
+  document.getElementById('home').style.display='none';
+  document.getElementById('results').style.display='none';
+  document.getElementById('quiz').style.display='block';
+  render();
+}
+
+const TCOLORS={Predation:'tp-Predation',Parasitism:'tp-Parasitism',Competition:'tp-Competition',Mutualism:'tp-Mutualism',Communities:'tp-Communities',Structure:'tp-Structure',Succession:'tp-Succession'};
+const SRC_CLASSES={Quiz3:'src-quiz-pill',Notes:'src-notes-pill',Slides:'src-slide-pill'};
+const SRC_LABELS={Quiz3:'📋 Quiz 3',Notes:'✏️ Notes',Slides:'📊 Slides'};
+
+function render(){
+  const q=active[idx],total=active.length;
+  document.getElementById('qNum').textContent=`Q ${idx+1} / ${total}`;
+  document.getElementById('ansCnt').textContent=`${answered} answered · ${total-answered} remaining`;
+  const tp=document.getElementById('tPill');
+  tp.textContent=q.t;tp.className='topic-pill '+(TCOLORS[q.t]||'');
+  document.getElementById('typePill').textContent=q.type;
+  const sp=document.getElementById('srcPill');
+  sp.textContent=SRC_LABELS[q.src]||q.src;
+  sp.className='src-pill '+(SRC_CLASSES[q.src]||'');
+  document.getElementById('progFill').style.width=(((idx+1)/total)*100)+'%';
+  document.getElementById('qText').textContent=q.q;
+  const list=document.getElementById('optsList');
+  list.innerHTML='';
+  const letters=['A','B','C','D','E'];
+  // shuffle options while tracking correct answer
+  const indexed=q.o.map((opt,i)=>({opt,i}));
+  const shuffled=[...indexed].sort(()=>Math.random()-0.5);
+  const newCorrectIdx=shuffled.findIndex(x=>x.i===q.a);
+  shuffled.forEach((item,i)=>{
+    const li=document.createElement('li');
+    li.className='opt';
+    li.innerHTML=`<span class="opt-ltr">${letters[i]}.</span><span>${item.opt}</span>`;
+    li.addEventListener('click',()=>pickShuffled(i,newCorrectIdx,shuffled.length));
+    list.appendChild(li);
+  });
+  document.getElementById('expl').style.display='none';
+  document.getElementById('nextBtn').disabled=true;
+  document.getElementById('nextBtn').textContent='Next →';
+}
+
+function pickShuffled(chosen,correctIdx,total){
+  const q=active[idx];
+  document.querySelectorAll('.opt').forEach(el=>el.classList.add('done'));
+  const items=document.querySelectorAll('.opt');
+  const isOk=chosen===correctIdx;
+  items[chosen].classList.add(isOk?'ok':'bad');
+  if(!isOk)items[correctIdx].classList.add('show-ok');
+  if(isOk)correct++;
+  else missed.push({q:q.q,ans:q.o[q.a],topic:q.t,why:q.w,src:q.src_label});
+  log.push({topic:q.t,ok:isOk});
+  answered++;
+  document.getElementById('explTxt').textContent=q.w;
+  document.getElementById('explSrc').textContent='Source: '+q.src_label;
+  document.getElementById('expl').style.display='block';
+  document.getElementById('nextBtn').disabled=false;
+  document.getElementById('ansCnt').textContent=`${answered} answered · ${active.length-answered} remaining`;
+  if(idx===active.length-1)document.getElementById('nextBtn').textContent='See Results →';
+}
+
+function pick(chosen){pickShuffled(chosen,active[idx].a,active[idx].o.length);}
+
+function next(){idx++;if(idx>=active.length)showResults();else render();}
+
+function showResults(){
+  document.getElementById('quiz').style.display='none';
+  document.getElementById('results').style.display='block';
+  const total=active.length,pct=Math.round((correct/total)*100);
+  document.getElementById('resPct').textContent=pct+'%';
+  document.getElementById('resLbl').textContent=pct>=73?'Good shape for Wednesday 💪':pct>=60?'Almost there — drill your weak topics':'Keep going — exam is Wednesday!';
+  document.getElementById('resOk').textContent=correct;
+  document.getElementById('resWrong').textContent=total-correct;
+  document.getElementById('resTot').textContent=total;
+  const tw={};log.forEach(r=>{if(!r.ok)tw[r.topic]=(tw[r.topic]||0)+1;});
+  const wk=Object.entries(tw).sort((a,b)=>b[1]-a[1])[0];
+  document.getElementById('resWeak').textContent=wk?wk[0]:'✓ All';
+  const ml=document.getElementById('missList');
+  ml.innerHTML='';
+  if(!missed.length){ml.innerHTML='<p style="color:var(--green);font-size:14px;font-weight:600;">Perfect score! 🎉</p>';return;}
+  missed.forEach(m=>{
+    const d=document.createElement('div');d.className='miss-item';
+    d.innerHTML=`<div class="miss-topic">${m.topic}</div><div class="miss-q">${m.q}</div><div class="miss-ans">✓ ${m.ans}</div><div class="miss-why">${m.why}</div><div class="miss-src">📌 ${m.src}</div>`;
+    ml.appendChild(d);
+  });
+}
+
+function retryMissed(){
+  if(!missed.length){goHome();return;}
+  const mqs=missed.map(m=>m.q);
+  active=shuffle(Q.filter(q=>mqs.includes(q.q)));
+  idx=0;answered=0;correct=0;log=[];missed=[];
+  document.getElementById('results').style.display='none';
+  document.getElementById('quiz').style.display='block';
+  render();
+}
+
+function goHome(){
+  document.getElementById('quiz').style.display='none';
+  document.getElementById('results').style.display='none';
+  document.getElementById('home').style.display='block';
+  document.getElementById('nextBtn').textContent='Next →';
+}
+</script>
+</body>
+</html>
